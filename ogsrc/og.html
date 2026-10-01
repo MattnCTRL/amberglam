@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1200px;height:630px;overflow:hidden;background:#15110e;
+       font-family:Inter,-apple-system,sans-serif;position:relative}
+  .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(105% 92% at 74% 46%, rgba(243,181,116,.26) 0%, rgba(232,149,74,.08) 40%, rgba(0,0,0,0) 70%),
+      radial-gradient(85% 68% at 4% 106%, rgba(191,90,43,.26) 0%, rgba(191,90,43,0) 60%),
+      linear-gradient(145deg,#1e1712 0%,#15110e 54%,#110d0a 100%)}
+  .vig{position:absolute;inset:0;z-index:6;
+    background:radial-gradient(76% 76% at 46% 48%, rgba(0,0,0,0) 46%, rgba(0,0,0,.55) 100%)}
+  .grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;z-index:7}
+  .copy{position:absolute;left:78px;top:50%;transform:translateY(-50%);width:530px;z-index:5}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;
+    letter-spacing:.19em;text-transform:uppercase;color:#d7a877;margin-bottom:20px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#e8954a;box-shadow:0 0 14px #e8954a}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:100px;line-height:.94;
+    letter-spacing:-.026em;
+    background:linear-gradient(104deg,#fff6ec 4%,#f5bc80 50%,#d87b3c 96%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .rule{width:62px;height:3px;border-radius:2px;margin:26px 0 22px;
+    background:linear-gradient(90deg,#f3b574,rgba(243,181,116,0))}
+  p.tag{font-size:25px;line-height:1.42;color:#c6b09b;max-width:455px}
+  .foot{position:absolute;left:78px;bottom:46px;display:flex;align-items:center;gap:9px;
+    font-size:16px;color:#8a7565;font-weight:500;z-index:5}
+  .art{position:absolute;right:-26px;top:50%;transform:translateY(-50%);
+       width:650px;height:630px;z-index:2;overflow:hidden}
+  .art img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;
+       mix-blend-mode:screen;          /* drops the illustration's flat dark ground */
+       -webkit-mask-image:linear-gradient(100deg, transparent 0%, rgba(0,0,0,.35) 17%, #000 44%),
+                          radial-gradient(118% 100% at 62% 50%, #000 58%, transparent 100%);
+       -webkit-mask-composite:source-in; mask-composite:intersect}
+  .glowpool{position:absolute;right:40px;top:50%;transform:translateY(-50%);
+       width:560px;height:560px;border-radius:50%;z-index:1;
+       background:radial-gradient(circle, rgba(243,176,106,.22) 0%, rgba(243,176,106,0) 66%)}
+</style></head><body>
+<div class="bg"></div>
+<div class="glowpool"></div>
+<div class="art"><img src="hair.png" alt=""></div>
+<div class="copy">
+  <div class="eyebrow"><span class="dot"></span>Fall Photo Studio</div>
+  <h1>AmberGlam</h1>
+  <div class="rule"></div>
+  <p class="tag">Fall glam for your camera roll. Shade any photo with warm autumn light — right on your phone.</p>
+</div>
+<div class="foot"><span>🔒</span><span>Nothing ever leaves your phone</span></div>
+<div class="vig"></div>
+<svg class="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+</body></html>
