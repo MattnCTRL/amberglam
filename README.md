@@ -28,6 +28,38 @@ water from turning orange, and the saturation guard keeps greys neutral.
 Exports are processed in horizontal bands with a yield between each one, so a
 12 MP photo does not lock up the phone.
 
+## Collage
+
+A second mode, reached from the Edit / Collage switch in the header once photos
+are loaded. It composes the loaded photos onto a single canvas and exports one
+JPEG at 3000px on the long edge.
+
+- **41 layouts** in eight families: Simple, Grid, Feature, Mosaic, Story,
+  Scrapbook, Film, Shapes. Each is declared as normalised `[x, y, w, h]` cells
+  with optional rotation and a shape (`rect`, `circle`, `arch`, `pill`), so a
+  new one is a single line of data rather than new drawing code.
+- **16 backdrops**, **6 frame styles** (including a polaroid card and a gilt
+  hairline), **6 canvas ratios**, and sliders for spacing, corner radius and
+  outer margin.
+- **Captions** in four type styles, with manual letter spacing because canvas
+  `letterSpacing` is not universal yet.
+- **Per cell**: drag to pan, a zoom slider, and arrows to change which photo
+  sits in that slot.
+- **Surprise me** reshuffles layout, backdrop, frame, ratio, spacing and photo
+  order together, biased toward layouts that suit the number of photos loaded.
+
+The autumn grade applies to every photo in the collage. Each photo is graded
+once into an offscreen canvas and cached against the current settings, so the
+layout controls redraw without re-grading; changing a look slider rebuilds it.
+On export each photo is re-rasterised at roughly the size its cell will
+actually show, rather than grading full resolution for a thumbnail.
+
+Two traps worth remembering, both already paid for once in this codebase:
+`requestAnimationFrame` does not fire in a backgrounded tab, so the collage
+scheduler races a 250ms timeout against the frame; and a render requested while
+one is in flight is queued rather than dropped, or the preview silently stops
+tracking its controls.
+
 ## Deploy
 
     npx vercel --prod
