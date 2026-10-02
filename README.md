@@ -1,29 +1,80 @@
 # AmberGlam
 
-A single-page autumn photo grader, branded AmberGlam. Pick photos from the camera roll, shade them
-with warm autumn light, adjust, and save them back.
+A single-page photo studio, branded AmberGlam. Pick a vibe, pick photos from the camera roll,
+grade them, compose them, and save them back.
 
 Everything runs in the browser — no upload, no server, no account. `index.html`
 is the entire application.
+
+## Vibes
+
+The app started as one autumn filter. It is now sixteen of them, and the autumn one
+is just the first entry in a table. A **vibe** does not bring a new renderer: it
+repoints the same eighteen controls somewhere else.
+
+| Seasons | Occasions | Anytime | Retro |
+| --- | --- | --- | --- |
+| Autumn | Christmas | Everyday | Thrift Shop |
+| Winter | Halloween | Noir | Y2K Flash |
+| Spring | Sweetheart | Pastel | Neon Nights |
+| Summer | Party | Coastal | Technicolor |
+
+Each one declares:
+
+- **`engine.shift`** — the headline hue move. A source window (which may wrap past
+  360°), a target hue ramp across it, how hard the saturation and value are paid
+  out once a pixel arrives, and a *landing* window saying where "arrived" counts.
+  Autumn reads greens and answers amber; Christmas reads them and answers fir.
+- **`engine.wash`** — a second band of the same shape, with an optional hue pull.
+  Autumn bleaches sky to cream, Y2K electrifies it, Noir uses it to open up skin.
+- **`engine.keep`** — a wrapped polyline of `[hue, keep]` stops saying which hues
+  "Dusty colour" may not drain: autumn's rusts, neon's magenta, Christmas's red
+  and green.
+- **`engine.tone`** — the colour of the sunbeam, the split tone and the halation.
+  Winter's beam is cold, Christmas's is candlelight, Neon's is a sign off-frame.
+- **`words`** — what the four renameable controls are called here. The dial that
+  says "Autumn leaves" under Autumn says "Holly" under Christmas and "Frost"
+  under Winter, with a matching glyph.
+- **`theme`** — the palette the whole page repaints to, including a hue rotation
+  applied to the illustration behind it so she is not autumn brown under a
+  winter palette.
+- **`presets`** — five to seven looks, and the collage backdrops that suit it.
+
+Adding a vibe is one entry in `VIBES`. Nothing else changes.
+
+### Two things the hue engine had to learn
+
+**Direction.** Dragging a green to rose the short way round goes through yellow,
+and a photo caught halfway is olive. Sweetheart sets `dir: 1` and goes the long
+way instead, past teal, blue and violet — every one of which is a colour someone
+would keep.
+
+**Resolution.** The hue tables hold one entry per whole degree, but hue is
+continuous. Reading the nearest bin turned a ten-degree feather into a ten-step
+staircase and banded smooth sweeps of foliage; the pixel loop interpolates
+between the two neighbouring bins instead.
+
+The autumn vibe is the original filter, to within 4/255 on the worst channel of a
+random-noise test image (mean 0.05) — the residue of that one-degree quantisation.
 
 ## How the grade works
 
 Per pixel, in order:
 
 1. exposure x white balance (1-D LUT per channel, linear unless something clips)
-2. foliage hue shift + vibrance + saturation (HSV round trip)
+2. the vibe's hue shift + wash + hue-selective mute, then vibrance and saturation (HSV round trip)
 3. contrast curve (1-D LUT)
-4. split tone — cool shadows, warm highlights
+4. split tone — shadows one way, highlights the other, in the vibe's colours
 5. faded-film lift and gain
-6. sun glow (screen blend)
+6. halation (screen blend, tinted by the vibe)
 7. vignette
 8. grain
 9. strength mix back toward the original
 
-The foliage step is the autumn one: hues between 42 and 185 degrees are pulled
-toward amber (38) through rust (14), weighted so yellow-greens land warmer than
-deep greens. Nothing past 185 degrees is touched, which is what keeps sky and
-water from turning orange, and the saturation guard keeps greys neutral.
+What a pixel *is* is judged from the untouched original, not from the
+white-balanced copy: white balance rotates hue, so a warm grade would otherwise
+drag sea-teal (168°) down into the green window (~135°) and paint the ocean
+orange. A saturation gate keeps greys and skin out of every hue-selective step.
 
 Exports are processed in horizontal bands with a yield between each one, so a
 12 MP photo does not lock up the phone.
@@ -47,12 +98,13 @@ JPEG at 3000px on the long edge.
   Scrapbook, Film, Shapes. Each is declared as normalised `[x, y, w, h]` cells
   with optional rotation and a shape (`rect`, `circle`, `arch`, `pill`), so a
   new one is a single line of data rather than new drawing code.
-- **Backgrounds**: 16 built-in colours and textures, or one of her own photos --
+- **Backgrounds**: 23 built-in colours and textures, or one of her own photos --
   uploaded or taken from the ones already loaded -- with opacity, blur, zoom and
-  a dim/lift pass, and a toggle for whether the background takes the same autumn
-  grade as the photos. The preset is always painted underneath, so opacity has
+  a dim/lift pass, and a toggle for whether the background takes the same grade
+  as the photos. The preset is always painted underneath, so opacity has
   something to blend against. Her background is graded small for the preview and
-  large only at export, the same split the photos use.
+  large only at export, the same split the photos use. Each vibe names the
+  backdrops that suit it; they seed the default and weight **Surprise me**.
 - **6 frame styles** (including a polaroid card and a gilt
   hairline), **6 canvas ratios**, and sliders for spacing, corner radius and
   outer margin.
@@ -73,10 +125,13 @@ JPEG at 3000px on the long edge.
 - **Surprise me** reshuffles layout, backdrop, frame, ratio, spacing and photo
   order together, biased toward layouts that suit the number of photos loaded.
 
-The autumn grade applies to every photo in the collage. Each photo is graded
+The grade applies to every photo in the collage. Each photo is graded
 once into an offscreen canvas and cached against the current settings, so the
 layout controls redraw without re-grading; changing a look slider rebuilds it.
-On export each photo is re-rasterised at roughly the size its cell will
+The cache key carries the vibe id as well as the settings, because a vibe changes
+the engine without changing a single slider — and switching vibe throws the cache
+away, so it has to schedule a real regrade rather than the cheap layout-only
+redraw. On export each photo is re-rasterised at roughly the size its cell will
 actually show, rather than grading full resolution for a thumbnail.
 
 Two traps worth remembering, both already paid for once in this codebase:
@@ -88,3 +143,6 @@ tracking its controls.
 ## Deploy
 
     npx vercel --prod
+
+The social card is generated, not hand-edited: open `ogsrc/og.html` at 1200x630,
+screenshot it to `og.png`, and convert that to `og.jpg`.

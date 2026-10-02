@@ -15,16 +15,21 @@
     background:radial-gradient(76% 76% at 46% 48%, rgba(0,0,0,0) 46%, rgba(0,0,0,.55) 100%)}
   .grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;z-index:7}
   .copy{position:absolute;left:78px;top:50%;transform:translateY(-50%);width:530px;z-index:5}
+  .mark{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;margin-bottom:26px;
+    background:linear-gradient(145deg,#f3b574,#bf5a2b);box-shadow:0 10px 30px rgba(191,90,43,.42)}
+  .mark svg{width:50px;height:50px;display:block}
+  .mark .ap{fill:none;stroke:#2a1407;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .mark .sp{fill:#2a1407}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;
     letter-spacing:.19em;text-transform:uppercase;color:#d7a877;margin-bottom:20px}
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#e8954a;box-shadow:0 0 14px #e8954a}
-  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:100px;line-height:.94;
+  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:92px;line-height:.94;
     letter-spacing:-.026em;
     background:linear-gradient(104deg,#fff6ec 4%,#f5bc80 50%,#d87b3c 96%);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .rule{width:62px;height:3px;border-radius:2px;margin:26px 0 22px;
     background:linear-gradient(90deg,#f3b574,rgba(243,181,116,0))}
-  p.tag{font-size:25px;line-height:1.42;color:#c6b09b;max-width:455px}
+  p.tag{font-size:23px;line-height:1.45;color:#c6b09b;max-width:470px}
   .foot{position:absolute;left:78px;bottom:46px;display:flex;align-items:center;gap:9px;
     font-size:16px;color:#8a7565;font-weight:500;z-index:5}
   .art{position:absolute;right:-26px;top:50%;transform:translateY(-50%);
@@ -42,10 +47,20 @@
 <div class="glowpool"></div>
 <div class="art"><img src="hair.png" alt=""></div>
 <div class="copy">
-  <div class="eyebrow"><span class="dot"></span>Fall Photo Studio</div>
+  <div class="mark">
+    <svg viewBox="8 4 38 35">
+      <g class="ap">
+        <circle cx="22" cy="25" r="12.6"/>
+        <path d="M22 17.6 28.4 21.3V28.7L22 32.4 15.6 28.7V21.3Z"/>
+        <path d="M25.7 18.6 28.3 14.1M29.4 25H34.6M25.7 31.4 28.3 35.9M18.3 31.4 15.7 35.9M14.6 25H9.4M18.3 18.6 15.7 14.1"/>
+      </g>
+      <path class="sp" d="M38.6 5.4q.8 5.4 6.1 6.2-5.3.8-6.1 6.2-.8-5.4-6.1-6.2 5.3-.8 6.1-6.2Z"/>
+    </svg>
+  </div>
+  <div class="eyebrow"><span class="dot"></span>Photo Studio · On Your Phone</div>
   <h1>AmberGlam</h1>
   <div class="rule"></div>
-  <p class="tag">Fall glam for your camera roll. Shade any photo with warm autumn light — right on your phone.</p>
+  <p class="tag">Sixteen vibes, from autumn to Christmas to neon. Grade, collage and caption — nothing is ever uploaded.</p>
 </div>
 <div class="foot"><span>🔒</span><span>Nothing ever leaves your phone</span></div>
 <div class="vig"></div>

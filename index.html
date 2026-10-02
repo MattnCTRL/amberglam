@@ -4,29 +4,29 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
 <title>AmberGlam</title>
-<meta name="description" content="Fall glam for your camera roll. Shade your photos with warm autumn light, right on your phone." />
+<meta name="description" content="A photo studio that stays on your phone. Sixteen vibes from autumn to Christmas to neon, a hundred looks, collages and text — nothing is ever uploaded." />
 <meta name="theme-color" content="#15110e" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="AmberGlam" />
 <meta property="og:title" content="AmberGlam" />
-<meta property="og:description" content="Fall glam for your camera roll." />
+<meta property="og:description" content="A photo studio that stays on your phone. Sixteen vibes, a hundred looks, collages and text." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://amberglam.nublear.com/" />
 <meta property="og:image" content="https://amberglam.nublear.com/og.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="AmberGlam - fall glam for your camera roll" />
+<meta property="og:image:alt" content="AmberGlam - a photo studio that stays on your phone" />
 <meta property="og:site_name" content="AmberGlam" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AmberGlam" />
-<meta name="twitter:description" content="Fall glam for your camera roll." />
+<meta name="twitter:description" content="A photo studio that stays on your phone. Sixteen vibes, a hundred looks, collages and text." />
 <meta name="twitter:image" content="https://amberglam.nublear.com/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23e8954a'/%3E%3Cg fill='none' stroke='%232a1407' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='21' cy='25' r='11.4'/%3E%3Cpath d='M21 18.3 26.8 21.6V28.3L21 31.7 15.2 28.4V21.6Z'/%3E%3Cpath d='M24.4 19.2 26.7 15.1M27.7 25H32.4M24.4 30.8 26.7 34.9M17.6 30.8 15.3 34.9M14.3 25H9.6M17.6 19.2 15.3 15.1'/%3E%3C/g%3E%3Cpath fill='%232a1407' d='M38 6q.7 4.6 5.2 5.3Q38.7 12 38 16.6 37.3 12 32.8 11.3 37.3 10.6 38 6Z'/%3E%3C/svg%3E">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
@@ -36,12 +36,20 @@
     --panel-2: #2b231c;
     --line: rgba(238,183,116,.14);
     --line-2: rgba(238,183,116,.26);
+    --line-3: rgba(238,183,116,.08);
     --text: #f4ebe1;
     --muted: #ab9684;
     --muted-2: #a08d7b;
     --amber: #e8954a;
     --amber-lt: #f3b574;
     --rust: #bf5a2b;
+    /* Everything a vibe repaints. The rgb triples are bare so rgba() can take
+       them with any alpha; --ink is what reads on top of the accent gradient. */
+    --glow-1: 191,90,43;
+    --glow-2: 232,149,74;
+    --scrim: 21,17,14;
+    --ink: #2a1407;
+    --pagefx: none;
     --shadow: 0 18px 50px rgba(0,0,0,.55);
     --radius: 18px;
     --safe-b: env(safe-area-inset-bottom, 0px);
@@ -59,10 +67,11 @@
   body {
     min-height: 100svh;
     background:
-      radial-gradient(120% 70% at 50% -10%, rgba(191,90,43,.20) 0%, rgba(191,90,43,0) 60%),
-      radial-gradient(90% 50% at 100% 100%, rgba(232,149,74,.10) 0%, rgba(232,149,74,0) 60%),
+      radial-gradient(120% 70% at 50% -10%, rgba(var(--glow-1),.20) 0%, rgba(var(--glow-1),0) 60%),
+      radial-gradient(90% 50% at 100% 100%, rgba(var(--glow-2),.10) 0%, rgba(var(--glow-2),0) 60%),
       var(--bg);
     background-attachment: fixed;
+    transition: background-color .5s ease;
   }
   button, input, select { font: inherit; color: inherit; }
   button { -webkit-tap-highlight-color: transparent; cursor: pointer; }
@@ -76,31 +85,39 @@
     background-size: cover; background-position: 64% 14%; background-repeat: no-repeat;
     mix-blend-mode: screen;     /* drops the illustration's flat dark ground */
     opacity: .38;
-    transition: opacity .45s ease;
+    /* she was drawn in autumn browns; each vibe rotates her to its own hue
+       rather than shipping sixteen illustrations */
+    filter: var(--pagefx);
+    transition: opacity .45s ease, filter .5s ease;
   }
   /* keeps the copy readable over her */
   .pagescrim {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(21,17,14,.74) 0%, rgba(21,17,14,.34) 30%,
-                               rgba(21,17,14,.71) 66%, rgba(21,17,14,.95) 100%),
-      radial-gradient(76% 56% at 50% 46%, rgba(21,17,14,.62) 0%, rgba(21,17,14,0) 100%);
+      linear-gradient(180deg, rgba(var(--scrim),.74) 0%, rgba(var(--scrim),.34) 30%,
+                               rgba(var(--scrim),.71) 66%, rgba(var(--scrim),.95) 100%),
+      radial-gradient(76% 56% at 50% 46%, rgba(var(--scrim),.62) 0%, rgba(var(--scrim),0) 100%);
   }
   /* while editing, the photo is the subject -- drop her right back */
   body.editing .pagebg { opacity: .10; }
-  body.editing .pagescrim { background: linear-gradient(180deg, rgba(21,17,14,.6), rgba(21,17,14,.9)); }
+  body.editing .pagescrim { background: linear-gradient(180deg, rgba(var(--scrim),.6), rgba(var(--scrim),.9)); }
   @media (max-width: 520px) { .pagebg { background-position: 62% 8%; opacity: .34; } }
 
   /* ---------- header ---------- */
   header.top { display:flex; align-items:center; justify-content:space-between; gap:12px 10px; margin-bottom:18px; flex-wrap:wrap; }
   .hdr-actions { margin-left:auto; }
   .brand { display:flex; align-items:center; gap:11px; min-width:0; }
-  .leaf {
+  /* the mark: an aperture, because this is no longer only a fall filter */
+  .mark {
     width:38px; height:38px; flex:none; border-radius:12px;
     background: linear-gradient(145deg, var(--amber-lt), var(--rust));
-    display:grid; place-items:center; font-size:20px; line-height:1;
-    box-shadow: 0 6px 18px rgba(191,90,43,.38);
+    display:grid; place-items:center;
+    box-shadow: 0 6px 18px rgba(var(--glow-1),.38);
+    transition: background .4s ease, box-shadow .4s ease;
   }
+  .mark svg { width:30px; height:30px; display:block; }
+  .mark .ap { fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .mark .sp { fill:var(--ink); }
   .brand h1 {
     font-family: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
     font-weight:600; font-size:26px; letter-spacing:-.015em; margin:0; line-height:1.05;
@@ -130,7 +147,7 @@
     transition: background .2s ease, box-shadow .2s ease;
   }
   /* the drop target is a desktop affordance, so it only shows while dragging */
-  .land.drag { background: rgba(232,149,74,.08); box-shadow: 0 0 0 2px var(--amber) inset; }
+  .land.drag { background: rgba(var(--glow-2),.08); box-shadow: 0 0 0 2px var(--amber) inset; }
   .eyebrow {
     margin:0 0 12px; font-size:10.5px; font-weight:750; letter-spacing:.15em;
     text-transform:uppercase; color:var(--muted-2);
@@ -147,11 +164,11 @@
   .land-sample { margin-top:20px; }
   .cta {
     background: linear-gradient(140deg, var(--amber-lt), var(--rust));
-    color:#2a1407; border:none; font-weight:700; font-size:16px;
-    padding:15px 30px; border-radius:999px; box-shadow: 0 10px 26px rgba(191,90,43,.42);
+    color:var(--ink); border:none; font-weight:700; font-size:16px;
+    padding:15px 30px; border-radius:999px; box-shadow: 0 10px 26px rgba(var(--glow-1),.42);
     transition: transform .15s ease, box-shadow .15s ease;
   }
-  .cta:active { transform: translateY(1px) scale(.985); box-shadow: 0 6px 16px rgba(191,90,43,.35); }
+  .cta:active { transform: translateY(1px) scale(.985); box-shadow: 0 6px 16px rgba(var(--glow-1),.35); }
   .cta:disabled { opacity:.55; box-shadow:none; }
   .paths { display:grid; gap:11px; text-align:left; }
   .path {
@@ -165,7 +182,7 @@
   .path-ico {
     font-size:23px; line-height:1; width:44px; height:44px; flex:none;
     display:flex; align-items:center; justify-content:center; border-radius:14px;
-    background:linear-gradient(145deg, rgba(243,181,116,.22), rgba(191,90,43,.18));
+    background:linear-gradient(145deg, rgba(var(--glow-2),.22), rgba(var(--glow-1),.18));
     border:1px solid var(--line);
   }
   .path-body { min-width:0; }
@@ -183,6 +200,46 @@
     .path-ico { width:48px; height:48px; font-size:25px; margin-bottom:4px; }
   }
   .fineprint { margin-top:20px; font-size:12px; color:var(--muted-2); display:flex; align-items:center; justify-content:center; gap:6px; }
+  /* the capability line, built from the real counts rather than typed by hand */
+  .suite { margin:16px 0 0; font-size:11.5px; color:var(--muted-2); line-height:1.6; text-wrap:balance; }
+
+  /* ---------- vibe picker ---------- */
+  .vibe-pick { margin:0 0 20px; }
+  .pick-label {
+    margin:0 0 9px; font-size:10.5px; font-weight:750; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted-2); text-align:center;
+  }
+  .vibes {
+    display:flex; gap:7px; align-items:center; overflow-x:auto; padding:3px 2px 8px;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-padding:0 24px;
+  }
+  .vibes::-webkit-scrollbar { display:none; }
+  .vibe-cat {
+    flex:none; font-size:9.5px; font-weight:750; letter-spacing:.11em; text-transform:uppercase;
+    color:var(--muted-2); opacity:.7; padding:0 5px 0 7px; writing-mode:vertical-rl; rotate:180deg;
+    align-self:stretch; display:flex; align-items:center;
+  }
+  .vibe-cat:first-child { padding-left:0; }
+  .vibe {
+    appearance:none; flex:none; display:flex; flex-direction:column; align-items:center; gap:4px;
+    min-width:68px; padding:9px 9px 8px; border-radius:15px; cursor:pointer;
+    background:var(--panel); border:1px solid var(--line); color:var(--muted);
+    font:inherit; transition:border-color .16s ease, background .16s ease, transform .12s ease;
+  }
+  .vibe:active { transform:scale(.95); }
+  .vibe-i { font-size:21px; line-height:1.05; }
+  .vibe-n { font-size:11px; font-weight:650; letter-spacing:-.005em; white-space:nowrap; }
+  .vibe.sel {
+    background:rgba(var(--glow-2),.16); border-color:var(--amber); color:var(--text);
+    box-shadow:0 4px 14px rgba(var(--glow-1),.26);
+  }
+  .vibe.sel .vibe-n { color:var(--amber-lt); font-weight:750; }
+  @media (hover:hover) { .vibe:hover { border-color:var(--line-2); } .vibe.sel:hover { border-color:var(--amber); } }
+  /* in the dock the row is shorter, so the labels sit beside the glyphs */
+  .chips .vibe { min-width:0; flex-direction:row; gap:7px; padding:8px 13px; border-radius:999px; }
+  .chips .vibe-i { font-size:16px; }
+  .chips .vibe-n { font-size:13px; }
+  .chips .vibe-cat { writing-mode:horizontal-tb; rotate:none; padding:0 3px 0 8px; }
 
 
   .link-btn { background:none; border:none; color:var(--amber-lt); font-size:13.5px; font-weight:600; text-decoration:underline; text-underline-offset:3px; padding:4px; }
@@ -234,7 +291,7 @@
   .dial .ico { width:21px; height:21px; fill:none; stroke:var(--muted);
                stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .dial .ico circle[fill="currentColor"], .dial .ico path[fill="currentColor"] { color:var(--muted); }
-  .dialwrap.sel .dial { background:rgba(232,149,74,.18); }
+  .dialwrap.sel .dial { background:rgba(var(--glow-2),.18); }
   .dialwrap.sel .ico { stroke:var(--amber-lt); color:var(--amber-lt); }
   .dialname { font-size:10.5px; line-height:1.1; color:var(--muted-2); text-align:center; }
   .dialwrap.sel .dialname { color:var(--amber-lt); font-weight:650; }
@@ -244,19 +301,22 @@
     display:inline-block; margin-left:7px; font-size:11.5px; font-weight:700;
     color:var(--amber-lt); font-variant-numeric:tabular-nums; opacity:.9;
   }
-  .chip.sel .cval { color:#5a2a0d; }
+  .chip.sel .cval { color:var(--ink); opacity:.78; }
   .chip .cval:empty { display:none; }
 
   .dock-foot { display:flex; align-items:center; gap:10px; margin-top:11px; }
   .tabs { display:flex; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:3px; flex:none; }
   .tab {
     background:none; border:none; color:var(--muted); font-size:13.5px; font-weight:650;
-    padding:8px 16px; border-radius:999px; transition:all .16s ease;
+    padding:8px 14px; border-radius:999px; transition:all .16s ease; white-space:nowrap;
   }
-  .tab.sel { background:rgba(232,149,74,.17); color:var(--amber-lt); }
+  .tab.sel { background:rgba(var(--glow-2),.17); color:var(--amber-lt); }
   .dock-foot .spacer { flex:1; }
   .cta.small { padding:12px 24px; font-size:15px; flex:none; }
-  .foot-link { background:none; border:none; color:var(--muted); font-size:13px; font-weight:600; padding:8px 4px; }
+  .foot-link { background:none; border:none; color:var(--muted); font-size:13px; font-weight:600;
+               padding:8px 4px; white-space:nowrap; }
+  /* a third tab costs the dock row real width, so the long labels go short */
+  .t-narrow { display:none; }
   .foot-link:active { color:var(--text); }
   .stage .badge {
     position:absolute; top:10px; left:10px; padding:5px 11px; border-radius:999px;
@@ -279,7 +339,7 @@
   .busy.on { display:grid; }
   .spinner {
     width:30px; height:30px; border-radius:50%;
-    border:2.5px solid rgba(232,149,74,.22); border-top-color: var(--amber);
+    border:2.5px solid rgba(var(--glow-2),.22); border-top-color: var(--amber);
     animation: spin .75s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -315,12 +375,12 @@
   }
   .chip.sel {
     background: linear-gradient(140deg, var(--amber-lt), var(--rust));
-    color:#2a1407; border-color:transparent; box-shadow: 0 5px 16px rgba(191,90,43,.34);
+    color:var(--ink); border-color:transparent; box-shadow: 0 5px 16px rgba(var(--glow-1),.34);
   }
 
   /* ---------- sliders ---------- */
   .panel { background: var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:6px 16px; margin-top:12px; }
-  .row { padding:13px 0; border-bottom:1px solid rgba(238,183,116,.08); }
+  .row { padding:13px 0; border-bottom:1px solid var(--line-3); }
   .row:last-child { border-bottom:none; }
   .row .head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:9px; gap:10px; }
   .row .name { font-size:14px; font-weight:600; }
@@ -335,7 +395,7 @@
   }
   input[type=range]::-webkit-slider-thumb {
     -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%;
-    background:#fff6ec; margin-top:-8.5px; box-shadow: 0 2px 7px rgba(0,0,0,.5), 0 0 0 1px rgba(191,90,43,.3);
+    background:#fff6ec; margin-top:-8.5px; box-shadow: 0 2px 7px rgba(0,0,0,.5), 0 0 0 1px rgba(var(--glow-1),.3);
   }
   input[type=range]::-moz-range-track { height:5px; border-radius:999px; background: rgba(255,255,255,.11); }
   input[type=range]::-moz-range-progress { height:5px; border-radius:999px; background: var(--amber); }
@@ -395,7 +455,8 @@
     body.editing header.top { margin-bottom:6px; }
     body.editing .brand p { display:none; }
     body.editing .brand h1 { font-size:21px; }
-    body.editing .leaf { width:32px; height:32px; font-size:17px; border-radius:10px; }
+    body.editing .mark { width:32px; height:32px; border-radius:10px; }
+    body.editing .mark svg { width:25px; height:25px; }
     body.editing .bay-hint { display:none; }
     body.editing .slider-bay { padding:9px 14px 4px; }
     body.editing .dock { padding-top:7px; }
@@ -423,7 +484,7 @@
     appearance:none; border:0; background:transparent; color:var(--muted);
     font:inherit; font-size:13px; font-weight:650; padding:6px 13px; border-radius:999px; cursor:pointer;
   }
-  .seg-b.sel { background:linear-gradient(180deg,var(--amber-lt),var(--amber)); color:#2a1708; }
+  .seg-b.sel { background:linear-gradient(180deg,var(--amber-lt),var(--amber)); color:var(--ink); }
 
   #collage { flex:1; display:flex; flex-direction:column; min-height:0; }
   .cg-stage {
@@ -470,7 +531,7 @@
     min-width:52px;
   }
   .cg-chip { position:relative; }
-  .cg-chip.sel { border-color:var(--amber); color:var(--text); background:rgba(232,149,74,.14); }
+  .cg-chip.sel { border-color:var(--amber); color:var(--text); background:rgba(var(--glow-2),.14); }
   .cg-chip.short { opacity:.44; }
   .cg-badge {
     position:absolute; top:3px; right:4px; min-width:14px; height:14px; padding:0 3px;
@@ -500,6 +561,22 @@
   .cg-tabs::-webkit-scrollbar { display:none; }
   .cg-tabs .tab { flex:none; }
 
+  /* Three tabs, two links and a Save button share one row. They stop fitting
+     well before the usual phone breakpoint, so the row compacts on its own
+     schedule rather than the layout's. */
+  @media (max-width:480px) {
+    .dock-foot { gap:6px; }
+    .dock-foot .tab { padding:7px 9px; font-size:12px; }
+    .dock-foot .foot-link { font-size:12px; padding:8px 2px; }
+    .t-wide { display:none; }
+    .t-narrow { display:inline; }
+  }
+  @media (max-width:350px) {
+    .dock-foot { gap:4px; }
+    .dock-foot .tab { padding:7px 7px; font-size:11.5px; }
+    .dock-foot .cta.small { padding:11px 15px; font-size:14px; }
+  }
+
   @media (max-height:700px) { .cg-panel { max-height:28vh; } }
 </style>
 </head>
@@ -509,10 +586,19 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <div class="leaf">✨</div>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="8 4 38 35">
+          <g class="ap">
+            <circle cx="22" cy="25" r="12.6"/>
+            <path d="M22 17.6 28.4 21.3V28.7L22 32.4 15.6 28.7V21.3Z"/>
+            <path d="M25.7 18.6 28.3 14.1M29.4 25H34.6M25.7 31.4 28.3 35.9M18.3 31.4 15.7 35.9M14.6 25H9.4M18.3 18.6 15.7 14.1"/>
+          </g>
+          <path class="sp" d="M38.6 5.4q.8 5.4 6.1 6.2-5.3.8-6.1 6.2-.8-5.4-6.1-6.2 5.3-.8 6.1-6.2Z"/>
+        </svg>
+      </div>
       <div>
         <h1>AmberGlam</h1>
-        <p>Fall glam for your camera roll</p>
+        <p>A photo studio for your camera roll</p>
       </div>
     </div>
     <div class="hdr-actions hidden" id="hdrActions">
@@ -529,20 +615,25 @@
   <section id="empty">
     <div class="land" id="drop">
       <p class="eyebrow">Private · stays on your phone</p>
-      <h2 class="land-h">Make it look<br />like autumn</h2>
-      <p class="land-p">Greens turn to amber and rust, skin and sky left alone.</p>
+      <h2 class="land-h" id="landH">Make it look<br />like autumn</h2>
+      <p class="land-p" id="landP">Greens turn to amber and rust, skin and sky left alone.</p>
+
+      <div class="vibe-pick">
+        <p class="pick-label">Pick a vibe</p>
+        <div class="vibes" id="vibeRow"></div>
+      </div>
 
       <div class="paths">
         <button class="path" id="pathOne">
-          <span class="path-ico" aria-hidden="true">🍁</span>
+          <span class="path-ico" id="pathOneI" aria-hidden="true">🍁</span>
           <span class="path-body">
             <span class="path-t">One photo</span>
-            <span class="path-d">Shade it, adjust it, save it back</span>
+            <span class="path-d">Grade it, adjust it, save it back</span>
           </span>
           <span class="path-go" aria-hidden="true">→</span>
         </button>
         <button class="path" id="pathMany">
-          <span class="path-ico" aria-hidden="true">🍂</span>
+          <span class="path-ico" aria-hidden="true">▦</span>
           <span class="path-body">
             <span class="path-t">A collage</span>
             <span class="path-d" id="pathManyD">Several photos in one design</span>
@@ -552,6 +643,7 @@
       </div>
 
       <button class="link-btn land-sample" id="btnSample">Try it with a sample photo</button>
+      <p class="suite" id="suite"></p>
       <p class="fineprint">🔒 Nothing is ever uploaded</p>
     </div>
   </section>
@@ -580,11 +672,12 @@
 
       <div class="dock-foot">
         <div class="tabs">
+          <button class="tab" id="tabVibe">Vibe</button>
           <button class="tab sel" id="tabLooks">Looks</button>
           <button class="tab" id="tabAdjust">Adjust</button>
         </div>
         <span class="spacer"></span>
-        <button class="foot-link" id="btnSaveAll">Save all</button>
+        <button class="foot-link" id="btnSaveAll"><span class="t-wide">Save all</span><span class="t-narrow">All</span></button>
         <button class="foot-link" id="btnReset">Reset</button>
         <button class="cta small" id="btnSave">Save</button>
       </div>
@@ -624,7 +717,7 @@
 
   <footer>
     Made for Amber 🧡<br />
-    Your photos never leave your device.
+    Every edit happens on this device. Nothing is uploaded, nothing is kept.
   </footer>
 </div>
 
@@ -705,33 +798,644 @@ const ICONS = {
 
 const NEUTRAL = (() => { const o = {}; for (const c of CONTROLS) o[c.k] = c.def; return o; })();
 
-/* ---- presets ----------------------------------------------------------- */
-/* Pumpkin Patch is the one Amber asked for: dark, dusty, warm-shadowed film
-   with the sky washed out to cream. The rest fan out from there. */
-const PRESETS = [
-  { id:'patch', name:'Pumpkin Patch', s:{ strength:100, foliage:78, mute:52, depth:68, warmth:32, exposure:-26,
-      skywash:84, contrast:9, fade:12, bloom:16, grain:52, shadow:-44, highlight:12,
-      vibrance:6, saturation:-10, leak:0, vignette:44, tint:8 } },
-  { id:'harvest', name:'Harvest', s:{ strength:100, foliage:64, mute:30, depth:26, warmth:34, exposure:-6,
-      skywash:40, contrast:6, fade:24, bloom:22, grain:30, shadow:-18, highlight:30,
-      vibrance:4, saturation:-14, leak:6, vignette:34, tint:5 } },
-  { id:'orchard', name:'Orchard', s:{ strength:100, foliage:80, mute:14, depth:12, warmth:30, exposure:2,
-      skywash:12, contrast:12, fade:10, bloom:14, grain:12, shadow:10, highlight:26,
-      vibrance:26, saturation:2, leak:6, vignette:22, tint:0 } },
-  { id:'golden', name:'Golden Hour', s:{ strength:100, foliage:42, mute:8, depth:6, warmth:48, exposure:6,
-      skywash:16, contrast:6, fade:16, bloom:40, grain:14, shadow:-10, highlight:50,
-      vibrance:22, saturation:0, leak:30, vignette:20, tint:3 } },
-  { id:'cider', name:'Cider', s:{ strength:100, foliage:70, mute:34, depth:30, warmth:46, exposure:-8,
-      skywash:50, contrast:4, fade:22, bloom:26, grain:34, shadow:-26, highlight:34,
-      vibrance:2, saturation:-18, leak:8, vignette:34, tint:5 } },
-  { id:'crisp', name:'Crisp', s:{ strength:100, foliage:52, mute:0, depth:8, warmth:20, exposure:4,
-      skywash:0, contrast:24, fade:4, bloom:8, grain:8, shadow:28, highlight:18,
-      vibrance:18, saturation:4, leak:0, vignette:16, tint:-2 } },
-  { id:'vintage', name:'Vintage', s:{ strength:100, foliage:50, mute:46, depth:22, warmth:32, exposure:-10,
-      skywash:60, contrast:-10, fade:46, bloom:30, grain:68, shadow:-30, highlight:28,
-      vibrance:-10, saturation:-30, leak:12, vignette:46, tint:8 } },
-  { id:'none', name:'Original', s:Object.assign({}, NEUTRAL) },
+/* Alternate glyphs for the two hue controls, so the dial a vibe hands you
+   looks like what it does: a snowflake freezes, a bolt electrifies. */
+const GLYPHS = {
+  leaf:   ICONS.foliage,
+  cloud:  ICONS.skywash,
+  flake:  '<path d="M12 2.6v18.8M4.3 7.1l15.4 8.8M19.7 7.1 4.3 15.9"/><path d="M12 6.2 9.6 4.2M12 6.2l2.4-2M12 17.8l-2.4 2M12 17.8l2.4 2"/>',
+  flower: '<circle cx="12" cy="12" r="2.6"/><path d="M12 9.4c0-3 1.2-4.6 0-6.4-1.2 1.8 0 3.4 0 6.4ZM12 14.6c0 3-1.2 4.6 0 6.4 1.2-1.8 0-3.4 0-6.4ZM9.4 12c-3 0-4.6-1.2-6.4 0 1.8 1.2 3.4 0 6.4 0ZM14.6 12c3 0 4.6 1.2 6.4 0-1.8-1.2-3.4 0-6.4 0Z"/>',
+  tree:   '<path d="M12 3 6.6 11h3L5.6 17.4h12.8L14.4 11h3Z"/><path d="M12 17.4V21"/>',
+  bolt:   '<path d="M13.4 2.4 4.8 13.6h5.6L9.8 21.6l8.8-11.4h-5.8Z"/>',
+  moon:   ICONS.depth,
+  star:   '<path d="M12 2.8 14.6 9l6.6.5-5 4.3 1.5 6.4L12 16.8l-5.7 3.4 1.5-6.4-5-4.3L9.4 9Z"/>',
+  sun:    ICONS.exposure,
+  heart:  '<path d="M12 20.6S3.4 15.2 3.4 9.2A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.6 2.3c0 6-8.6 11.4-8.6 11.4Z"/>',
+  wave:   '<path d="M2.6 8.6c2-2 4-2 6 0s4 2 6 0 4-2 6.8 0"/><path d="M2.6 13.4c2-2 4-2 6 0s4 2 6 0 4-2 6.8 0"/><path d="M2.6 18.2c2-2 4-2 6 0s4 2 6 0 4-2 6.8 0"/>',
+};
+/* Which glyph a dial shows: the vibe's choice for the two hue controls, the
+   fixed one for everything else. */
+function iconFor(k) {
+  const g = vibe && vibe.ico && vibe.ico[k];
+  return (g && GLYPHS[g]) || ICONS[k] || '';
+}
+
+/* ---- vibes --------------------------------------------------------------
+   A vibe is not a new renderer. It is the same eighteen controls pointed
+   somewhere else: which hues the signature move grabs and where it drags
+   them, which band gets washed, what colour the sunbeam and the split tone
+   are, plus the words and the palette that go with it.
+
+   engine.shift is the headline move (the control the autumn vibe calls
+   "Autumn leaves"); engine.wash is the second one (autumn calls it "Sky").
+   Both are hue windows that may wrap past 360, so `lo` can be larger than
+   `hi`. `move:false` turns a shift into a pure luminance/saturation filter
+   -- what a red filter does to black and white -- by making every hue its
+   own target.
+
+   Defaults live in SHIFT_DEF / WASH_DEF below, so a vibe only writes the
+   numbers that make it different.                                          */
+
+const P = (id, name, s) => ({ id, name, s: Object.assign({}, NEUTRAL, s) });
+
+const SHIFT_DEF = {
+  lo:45, hi:148, fIn:27, fOut:10,       // source window + its feathers
+  tLo:38, tHi:14, move:true,            // target hue across the window
+  dir:0,                                // 0 shortest way round, 1 clockwise, -1 anti
+  gain:1.55,                            // how fast the control reaches a full turn
+  deepAt:64.5, deepShift:-11, deepSat:0.52,   // the extra push past the knee
+  sat:0.62, val:0.10,                   // payout once the pixel has landed
+  land:{ lo:335, hi:75, fIn:25, fOut:25 },    // where "landed" counts as landed
+};
+const WASH_DEF = {
+  lo:174, hi:278, fIn:26, fOut:26,
+  to:0, hueAmt:0,                       // optional hue pull, 0 = leave hue alone
+  desat:0.94, lift:0.40,                // negative desat enriches, negative lift darkens
+};
+const TONE_DEF = {
+  leak:[0.30, 0.175, 0.055],            // the sunbeam's colour
+  warm:[0.085, 0.030, -0.072],          // split tone, shadows pushed warm
+  cool:[-0.095, -0.012, 0.155],         // split tone, shadows pushed cool
+  high:[0.175, 0.078, -0.070],          // split tone, highlights
+  bloom:[1.1, 0.88, 0.72],              // halation tint
+};
+
+/* Hue tables. Everything hue-selective is a 360-entry lookup built once per
+   vibe, so the pixel loop does an array read instead of four comparisons and
+   a smoothstep. Windows wrap: lo 300 / hi 30 is a ninety degree band across
+   the top of the wheel. */
+function hueBand(lo, hi, fIn, fOut, smooth) {
+  const w = new Float32Array(360);
+  const span = ((Math.round(hi - lo) % 360) + 360) % 360 || 360;
+  const a = Math.max(0.001, Math.min(fIn, span));
+  const b = Math.max(0.001, Math.min(fOut, span));
+  for (let i = 0; i <= span; i++) {
+    let t = Math.min(i / a, (span - i) / b, 1);
+    if (t <= 0) continue;
+    w[((Math.round(lo) + i) % 360 + 360) % 360] = smooth === false ? t : t * t * (3 - 2 * t);
+  }
+  return w;
+}
+function hueTargets(lo, hi, tLo, tHi, move) {
+  const t = new Float32Array(360);
+  const span = ((Math.round(hi - lo) % 360) + 360) % 360 || 360;
+  let d = tHi - tLo;
+  if (d > 180) d -= 360; else if (d < -180) d += 360;
+  for (let i = 0; i <= span; i++) {
+    const h = ((Math.round(lo) + i) % 360 + 360) % 360;
+    t[h] = move === false ? h : ((tLo + d * (i / span)) % 360 + 360) % 360;
+  }
+  return t;
+}
+/* Which hues "Dusty colour" is not allowed to drain, as a wrapped polyline of
+   [hue, keep] stops. Autumn keeps its rusts; neon keeps its magenta. */
+function keepTable(stops) {
+  const a = new Float32Array(360);
+  for (let k = 0; k < stops.length; k++) {
+    const [h0, v0] = stops[k];
+    const [h1, v1] = stops[(k + 1) % stops.length];
+    const span = ((Math.round(h1 - h0) % 360) + 360) % 360 || 360;
+    for (let i = 0; i < span; i++) {
+      a[((Math.round(h0) + i) % 360 + 360) % 360] = v0 + (v1 - v0) * (i / span);
+    }
+  }
+  return a;
+}
+
+function vibeTables(V) {
+  if (V._t) return V._t;
+  const sh = Object.assign({}, SHIFT_DEF, V.engine.shift);
+  const wa = Object.assign({}, WASH_DEF, V.engine.wash);
+  const tn = Object.assign({}, TONE_DEF, V.engine.tone);
+  const ld = Object.assign({}, SHIFT_DEF.land, sh.land);
+  V._t = {
+    sh, wa, tn,
+    folW: hueBand(sh.lo, sh.hi, sh.fIn, sh.fOut),
+    folT: hueTargets(sh.lo, sh.hi, sh.tLo, sh.tHi, sh.move),
+    folL: hueBand(ld.lo, ld.hi, ld.fIn, ld.fOut, false),
+    skyW: hueBand(wa.lo, wa.hi, wa.fIn, wa.fOut),
+    skyT: hueTargets(wa.lo, wa.hi, wa.to, wa.to, true),
+    keepA: keepTable(V.engine.keep || [[0, 1], [180, 1]]),
+  };
+  return V._t;
+}
+
+const VIBES = [
+
+/* ===================== SEASONS ========================================= */
+{
+  id:'autumn', name:'Autumn', cat:'Seasons', icon:'\u{1F341}',
+  head:'Make it look<br />like autumn',
+  sub:'Greens turn to amber and rust, skin and sky left alone.',
+  words:{ shift:['Autumn leaves','Leaves','Turns greens into amber and rust'],
+          wash:['Sky','Sky','Washes blue out to a pale cream'],
+          mute:['Dusty colour','Dusty','Drains colour but keeps the rusts'],
+          leak:['Sunbeam','Sunbeam','Low autumn sun across the frame'] },
+  ico:{ foliage:'leaf', skywash:'cloud' },
+  theme:{ a:'#e8954a', al:'#f3b574', r:'#bf5a2b', bg:'#15110e', bg2:'#1c1713',
+          p:'#221b16', p2:'#2b231c', ln:'238,183,116', ink:'#2a1407',
+          g1:'191,90,43', g2:'232,149,74' },
+  backdrops:['cream','kraft','espresso','rust','amber','forest','paper','linen'],
+  engine:{
+    shift:{},
+    wash:{},
+    keep:[[0,.35],[6,1],[46,1],[95,0],[359,0]],
+    tone:{},
+  },
+  presets:[
+    P('patch','Pumpkin Patch',{ foliage:78, mute:52, depth:68, warmth:32, exposure:-26, skywash:84, contrast:9, fade:12, bloom:16, grain:52, shadow:-44, highlight:12, vibrance:6, saturation:-10, vignette:44, tint:8 }),
+    P('harvest','Harvest',{ foliage:64, mute:30, depth:26, warmth:34, exposure:-6, skywash:40, contrast:6, fade:24, bloom:22, grain:30, shadow:-18, highlight:30, vibrance:4, saturation:-14, leak:6, vignette:34, tint:5 }),
+    P('orchard','Orchard',{ foliage:80, mute:14, depth:12, warmth:30, exposure:2, skywash:12, contrast:12, fade:10, bloom:14, grain:12, shadow:10, highlight:26, vibrance:26, saturation:2, leak:6, vignette:22 }),
+    P('golden','Golden Hour',{ foliage:42, mute:8, depth:6, warmth:48, exposure:6, skywash:16, contrast:6, fade:16, bloom:40, grain:14, shadow:-10, highlight:50, vibrance:22, leak:30, vignette:20, tint:3 }),
+    P('cider','Cider',{ foliage:70, mute:34, depth:30, warmth:46, exposure:-8, skywash:50, contrast:4, fade:22, bloom:26, grain:34, shadow:-26, highlight:34, vibrance:2, saturation:-18, leak:8, vignette:34, tint:5 }),
+    P('crisp','Crisp',{ foliage:52, depth:8, warmth:20, exposure:4, contrast:24, fade:4, bloom:8, grain:8, shadow:28, highlight:18, vibrance:18, saturation:4, vignette:16, tint:-2 }),
+    P('vintage','Vintage',{ foliage:50, mute:46, depth:22, warmth:32, exposure:-10, skywash:60, contrast:-10, fade:46, bloom:30, grain:68, shadow:-30, highlight:28, vibrance:-10, saturation:-30, leak:12, vignette:46, tint:8 }),
+  ],
+},
+
+{
+  id:'winter', name:'Winter', cat:'Seasons', icon:'❄️',
+  head:'Cold light,<br />clean air',
+  sub:'Greens go to frost, the sky deepens into blue hour.',
+  words:{ shift:['Frost','Frost','Freezes greens into pale ice'],
+          wash:['Blue hour','Blue','Deepens the sky toward dusk'],
+          mute:['Hushed colour','Hushed','Drains colour but keeps the blues'],
+          leak:['Cold light','Cold','A low winter sun, no warmth in it'] },
+  ico:{ foliage:'flake', skywash:'cloud' },
+  theme:{ a:'#78b4e0', al:'#b8ddf6', r:'#3c6391', bg:'#0e1318', bg2:'#141b22',
+          p:'#18212b', p2:'#1f2a35', ln:'168,212,242', ink:'#07192a',
+          g1:'74,111,156', g2:'120,180,224' },
+  backdrops:['white','ice','linen','char','midnight','pine','cream','slate'],
+  engine:{
+    shift:{ lo:55, hi:178, fIn:25, fOut:22, tLo:193, tHi:212, gain:1.25,
+            deepAt:60, deepShift:-8, deepSat:-0.25, sat:-0.55, val:0.24,
+            land:{ lo:150, hi:265, fIn:35, fOut:40 } },
+    wash:{ lo:180, hi:280, fIn:22, fOut:28, to:220, hueAmt:0.40, desat:-0.30, lift:-0.26 },
+    keep:[[20,.3],[90,0],[172,1],[258,1],[310,0]],
+    tone:{ leak:[0.09,0.17,0.30], bloom:[0.86,0.96,1.15] },
+  },
+  presets:[
+    P('bluehour','Blue Hour',{ foliage:58, skywash:72, depth:44, warmth:-38, exposure:-14, contrast:16, fade:10, grain:20, shadow:56, vibrance:10, saturation:-12, vignette:30, tint:-6 }),
+    P('snow','Fresh Snow',{ foliage:74, skywash:44, exposure:18, warmth:-22, contrast:10, fade:16, bloom:28, grain:14, shadow:30, highlight:14, saturation:-20, vignette:14 }),
+    P('fireside','Fireside',{ foliage:22, skywash:34, warmth:44, exposure:-12, depth:32, fade:18, bloom:34, grain:30, shadow:-40, highlight:46, leak:0, vignette:38, saturation:-8, tint:4 }),
+    P('alpine','Alpine',{ foliage:62, skywash:86, contrast:30, exposure:2, warmth:-26, vibrance:24, saturation:4, grain:10, shadow:34, vignette:22, tint:-4 }),
+    P('frostbite','Frostbite',{ foliage:92, skywash:58, mute:42, depth:22, warmth:-50, exposure:6, fade:30, bloom:24, grain:26, shadow:64, saturation:-34, vignette:26, tint:-10 }),
+    P('flurry','Flurry',{ foliage:40, skywash:30, exposure:10, warmth:-14, contrast:-8, fade:34, bloom:44, grain:40, shadow:24, highlight:10, saturation:-18, leak:22, vignette:18 }),
+  ],
+},
+
+{
+  id:'spring', name:'Spring', cat:'Seasons', icon:'\u{1F338}',
+  head:'Everything<br />in bloom',
+  sub:'Tired greens come back to life and blossom turns up the pink.',
+  words:{ shift:['Fresh leaf','Leaf','Wakes dull greens into new growth'],
+          wash:['Blossom','Blossom','Lifts pinks and magentas into flower'],
+          mute:['Soft colour','Soft','Drains colour but keeps the garden'],
+          leak:['Spring light','Light','Pale sun through young leaves'] },
+  ico:{ foliage:'flower', skywash:'flower' },
+  theme:{ a:'#8dc45f', al:'#c6ea9b', r:'#4e8a33', bg:'#121510', bg2:'#181d15',
+          p:'#1d231a', p2:'#252c21', ln:'182,224,137', ink:'#16300b',
+          g1:'224,122,156', g2:'141,196,95' },
+  backdrops:['white','blush','sage','linen','mint','cream','paper','candy'],
+  engine:{
+    shift:{ lo:42, hi:155, fIn:22, fOut:18, tLo:92, tHi:122, gain:1.25,
+            deepAt:62, deepShift:6, deepSat:0.34, sat:0.52, val:0.18,
+            land:{ lo:60, hi:175, fIn:30, fOut:35 } },
+    wash:{ lo:298, hi:32, fIn:22, fOut:24, to:336, hueAmt:0.55, desat:-0.28, lift:0.20 },
+    keep:[[0,.85],[34,.5],[72,.6],[104,1],[152,1],[205,.25],[292,.5],[332,1]],
+    tone:{ leak:[0.26,0.23,0.16], bloom:[1.05,0.98,0.94] },
+  },
+  presets:[
+    P('blossom','Blossom',{ foliage:62, skywash:58, warmth:10, exposure:12, contrast:6, fade:18, bloom:30, grain:12, highlight:22, vibrance:26, vignette:12 }),
+    P('meadow','Meadow',{ foliage:80, skywash:24, warmth:6, exposure:8, contrast:16, fade:8, bloom:16, grain:10, shadow:-10, highlight:18, vibrance:24, vignette:16, leak:14 }),
+    P('easter','Easter',{ foliage:54, skywash:66, mute:22, warmth:8, exposure:20, contrast:-12, fade:36, bloom:36, grain:16, shadow:16, highlight:12, vibrance:18, saturation:-12 }),
+    P('rain','After the Rain',{ foliage:76, skywash:18, depth:18, warmth:-14, exposure:-4, contrast:20, fade:6, bloom:10, grain:14, shadow:30, vibrance:22, saturation:-4, vignette:26, tint:-5 }),
+    P('firstlight','First Light',{ foliage:48, skywash:40, warmth:30, exposure:10, fade:22, bloom:42, grain:16, shadow:-14, highlight:44, vibrance:20, leak:34, vignette:14, tint:3 }),
+    P('garden','Garden Party',{ foliage:70, skywash:74, warmth:16, exposure:6, contrast:10, fade:14, bloom:22, grain:8, highlight:26, vibrance:28, saturation:2, vignette:10 }),
+  ],
+},
+
+{
+  id:'summer', name:'Summer', cat:'Seasons', icon:'\u{1F334}',
+  head:'Deep green,<br />deep blue',
+  sub:'Foliage turns rich and tropical, the sky gets its colour back.',
+  words:{ shift:['Palms','Palms','Pushes greens deep and tropical'],
+          wash:['Sky','Sky','Puts the colour back into blue'],
+          mute:['Sun-bleached','Bleached','Drains colour but keeps sand and sea'],
+          leak:['Heat haze','Haze','Hard summer sun across the lens'] },
+  ico:{ foliage:'leaf', skywash:'cloud' },
+  theme:{ a:'#f08a5d', al:'#ffc49f', r:'#c4502a', bg:'#0f1414', bg2:'#151c1c',
+          p:'#1a2222', p2:'#212b2b', ln:'255,179,138', ink:'#2b1206',
+          g1:'31,138,138', g2:'240,138,93' },
+  backdrops:['white','sunset','sage','cream','lagoon','kraft','linen','amber'],
+  engine:{
+    shift:{ lo:58, hi:188, fIn:24, fOut:20, tLo:122, tHi:170, gain:1.3,
+            deepAt:62, deepShift:8, deepSat:0.30, sat:0.42, val:-0.10,
+            land:{ lo:85, hi:205, fIn:30, fOut:35 } },
+    wash:{ lo:178, hi:268, fIn:20, fOut:26, to:206, hueAmt:0.35, desat:-0.38, lift:-0.20 },
+    keep:[[0,1],[40,1],[72,.3],[112,.25],[160,1],[205,1],[252,.4],[330,.6]],
+    tone:{ leak:[0.33,0.26,0.13], bloom:[1.12,0.94,0.76] },
+  },
+  presets:[
+    P('coast','Golden Coast',{ foliage:58, skywash:62, warmth:28, exposure:6, contrast:14, fade:12, bloom:26, grain:14, shadow:-12, highlight:38, vibrance:24, leak:22, vignette:18 }),
+    P('poolside','Poolside',{ foliage:44, skywash:88, warmth:-6, exposure:16, contrast:18, fade:10, bloom:22, grain:8, shadow:28, highlight:20, vibrance:30, saturation:8, vignette:12 }),
+    P('tropic','Tropic',{ foliage:78, skywash:70, depth:16, warmth:12, contrast:24, fade:4, bloom:14, grain:10, shadow:14, highlight:22, vibrance:24, saturation:2, vignette:26 }),
+    P('heat','Heat Haze',{ foliage:40, skywash:30, mute:26, warmth:40, exposure:12, contrast:-8, fade:38, bloom:46, grain:28, shadow:-24, highlight:48, vibrance:10, saturation:-14, leak:44, vignette:16, tint:4 }),
+    P('drive','Sunset Drive',{ foliage:52, skywash:40, depth:26, warmth:54, exposure:-6, contrast:10, fade:22, bloom:34, grain:26, shadow:-34, highlight:52, vibrance:16, leak:36, vignette:36, tint:6 }),
+    P('saltwater','Saltwater',{ foliage:66, skywash:76, mute:18, warmth:-16, exposure:10, contrast:8, fade:26, bloom:20, grain:18, shadow:34, highlight:14, vibrance:18, saturation:-10, vignette:14, tint:-4 }),
+  ],
+},
+
+/* ===================== OCCASIONS ======================================= */
+{
+  id:'christmas', name:'Christmas', cat:'Occasions', icon:'\u{1F384}',
+  head:'Pine, snow<br />and candlelight',
+  sub:'Greens deepen into fir, the cold goes white, the warm goes gold.',
+  words:{ shift:['Holly','Holly','Deepens greens into fir and pine'],
+          wash:['Snow','Snow','Turns cold light to clean white'],
+          mute:['Hushed colour','Hushed','Drains colour but keeps red and green'],
+          leak:['Candlelight','Candle','A warm light just out of frame'] },
+  ico:{ foliage:'tree', skywash:'flake' },
+  theme:{ a:'#d6453f', al:'#f6ba6a', r:'#97221d', bg:'#100e0d', bg2:'#161312',
+          p:'#1c1817', p2:'#241f1d', ln:'242,160,106', ink:'#2e0807',
+          g1:'31,107,67', g2:'214,69,63' },
+  backdrops:['pine','white','cream','ink','rust','ice','linen','espresso'],
+  engine:{
+    shift:{ lo:58, hi:180, fIn:22, fOut:24, tLo:128, tHi:152, gain:1.35,
+            deepAt:58, deepShift:6, deepSat:0.40, sat:0.54, val:-0.12,
+            land:{ lo:95, hi:195, fIn:28, fOut:34 } },
+    wash:{ lo:172, hi:282, fIn:24, fOut:26, to:204, hueAmt:0.30, desat:0.82, lift:0.48 },
+    keep:[[0,1],[26,1],[56,.25],[88,.5],[150,1],[178,.6],[242,.3],[330,1]],
+    tone:{ leak:[0.34,0.18,0.07], warm:[0.095,0.024,-0.080], bloom:[1.18,0.82,0.64] },
+  },
+  presets:[
+    P('morning','Christmas Morning',{ foliage:72, skywash:52, depth:16, warmth:44, exposure:-6, contrast:14, fade:16, bloom:38, grain:20, shadow:-34, highlight:48, vibrance:20, leak:34, vignette:32, tint:5 }),
+    P('candle','Candlelight',{ foliage:40, skywash:20, depth:46, warmth:52, exposure:-20, contrast:14, fade:12, bloom:44, grain:30, shadow:-48, highlight:48, vibrance:10, saturation:-6, leak:38, vignette:52, tint:6 }),
+    P('pinesnow','Pine & Snow',{ foliage:76, skywash:78, warmth:-10, exposure:8, contrast:20, fade:10, bloom:20, grain:14, shadow:26, highlight:14, vibrance:18, vignette:20, tint:-4 }),
+    P('nutcracker','Nutcracker',{ foliage:64, skywash:36, mute:20, depth:24, warmth:22, exposure:-8, contrast:26, fade:8, bloom:18, grain:22, shadow:-18, highlight:28, vibrance:22, saturation:2, vignette:34, tint:5 }),
+    P('cocoa','Cocoa',{ foliage:34, skywash:16, mute:40, depth:38, warmth:46, exposure:-14, contrast:-4, fade:34, bloom:36, grain:40, shadow:-42, highlight:36, saturation:-18, leak:20, vignette:42, tint:7 }),
+    P('twinkle','Twinkle',{ foliage:56, skywash:30, depth:40, warmth:30, exposure:-16, contrast:18, fade:6, bloom:62, grain:20, shadow:-30, highlight:56, vibrance:18, leak:18, vignette:44, tint:3 }),
+  ],
+},
+
+{
+  id:'halloween', name:'Halloween', cat:'Occasions', icon:'\u{1F383}',
+  head:'Something<br />is off',
+  sub:'Greens turn acid, the shadows go murky, the pumpkins stay orange.',
+  words:{ shift:['Toxic','Toxic','Turns greens sickly and acid'],
+          wash:['Murk','Murk','Drowns the cool half of the frame'],
+          mute:['Drained','Drained','Drains colour but keeps orange and acid'],
+          leak:['Bad light','Bad light','A green glow from somewhere unhelpful'] },
+  ico:{ foliage:'bolt', skywash:'moon' },
+  theme:{ a:'#e87d28', al:'#ffc168', r:'#9c3c10', bg:'#0d0c0a', bg2:'#131110',
+          p:'#181512', p2:'#201b17', ln:'255,169,77', ink:'#2b1403',
+          g1:'107,63,160', g2:'232,125,40' },
+  backdrops:['ink','char','espresso','plum','rust','kraft','midnight','slate'],
+  engine:{
+    shift:{ lo:52, hi:188, fIn:22, fOut:24, tLo:70, tHi:98, gain:1.45,
+            deepAt:60, deepShift:-8, deepSat:0.50, sat:0.68, val:-0.22,
+            land:{ lo:45, hi:130, fIn:25, fOut:30 } },
+    wash:{ lo:172, hi:290, fIn:22, fOut:28, to:188, hueAmt:0.55, desat:0.38, lift:-0.48 },
+    keep:[[0,.5],[20,1],[46,1],[72,.8],[102,.6],[142,.2],[202,.15],[300,.3]],
+    tone:{ leak:[0.10,0.26,0.12], warm:[0.090,0.040,-0.060], cool:[-0.085,0.010,0.120],
+           high:[0.160,0.090,-0.085], bloom:[0.95,1.05,0.70] },
+  },
+  presets:[
+    P('haunted','Haunted',{ foliage:70, skywash:66, depth:58, warmth:-16, exposure:-24, contrast:24, fade:8, grain:40, shadow:40, vibrance:14, saturation:-10, vignette:58, tint:-8 }),
+    P('pumpkinking','Pumpkin King',{ foliage:44, skywash:40, mute:30, depth:40, warmth:40, exposure:-16, contrast:20, fade:12, bloom:30, grain:34, shadow:-36, highlight:44, vibrance:26, leak:0, vignette:50, tint:6 }),
+    P('witching','Witching Hour',{ foliage:86, skywash:72, depth:50, warmth:-24, exposure:-18, contrast:30, fade:4, bloom:20, grain:30, shadow:48, vibrance:30, saturation:6, leak:30, vignette:54, tint:-12 }),
+    P('grave','Grave',{ foliage:52, skywash:50, mute:62, depth:62, warmth:-8, exposure:-26, contrast:16, fade:26, grain:62, shadow:26, saturation:-40, vignette:62 }),
+    P('candycorn','Candy Corn',{ foliage:30, skywash:24, warmth:30, exposure:4, contrast:28, fade:6, bloom:24, grain:16, shadow:-14, highlight:36, vibrance:40, saturation:14, vignette:28, tint:4 }),
+    P('fog','Fog Machine',{ foliage:60, skywash:46, mute:24, depth:30, warmth:-12, exposure:-6, contrast:-10, fade:44, bloom:58, grain:36, shadow:34, vibrance:16, saturation:-16, leak:42, vignette:40, tint:-6 }),
+  ],
+},
+
+{
+  id:'sweetheart', name:'Sweetheart', cat:'Occasions', icon:'\u{1F49D}',
+  head:'Everything<br />a little in love',
+  sub:'The cold half of the frame turns rose, the warm half turns up.',
+  words:{ shift:['Rose','Rose','Turns cool colours to dusty rose'],
+          wash:['Blush','Blush','Enriches the pinks and reds'],
+          mute:['Powdered','Powder','Drains colour but keeps the pinks'],
+          leak:['Love light','Light','A soft pink flare across the lens'] },
+  ico:{ foliage:'heart', skywash:'heart' },
+  theme:{ a:'#e2708f', al:'#f7a7bd', r:'#a63f62', bg:'#16100f', bg2:'#1d1517',
+          p:'#231a1c', p2:'#2c2124', ln:'247,167,189', ink:'#3a0e1f',
+          g1:'166,63,98', g2:'226,112,143' },
+  backdrops:['blush','cream','white','plum','candy','linen','paper','rust'],
+  engine:{
+    shift:{ lo:68, hi:268, fIn:10, fOut:22, tLo:348, tHi:330, gain:1.45, dir:1,
+            deepAt:66, deepShift:-6, deepSat:0.26, sat:-0.28, val:0.16,
+            land:{ lo:290, hi:40, fIn:30, fOut:35 } },
+    wash:{ lo:318, hi:42, fIn:26, fOut:28, to:350, hueAmt:0.35, desat:-0.32, lift:0.12 },
+    keep:[[0,1],[32,1],[62,.3],[142,.15],[248,.3],[300,.7],[336,1]],
+    tone:{ leak:[0.30,0.13,0.21], warm:[0.090,0.022,-0.040], high:[0.170,0.075,-0.030],
+           bloom:[1.15,0.84,0.90] },
+  },
+  presets:[
+    P('valentine','Valentine',{ foliage:74, skywash:52, warmth:22, exposure:6, contrast:8, fade:22, bloom:36, grain:18, shadow:-18, highlight:34, vibrance:18, vignette:22, tint:-6 }),
+    P('blush','Blush',{ foliage:62, skywash:40, mute:22, warmth:14, exposure:16, contrast:-10, fade:40, bloom:44, grain:14, shadow:-10, highlight:22, vibrance:12, saturation:-8, vignette:12, tint:-4 }),
+    P('rosegold','Rose Gold',{ foliage:66, skywash:46, warmth:38, exposure:8, contrast:12, fade:18, bloom:40, grain:16, shadow:-26, highlight:48, vibrance:20, leak:28, vignette:20, tint:3 }),
+    P('loveletter','Love Letter',{ foliage:76, skywash:30, mute:44, depth:20, warmth:26, exposure:-6, contrast:-6, fade:48, bloom:30, grain:56, shadow:-24, highlight:26, saturation:-26, leak:14, vignette:40, tint:4 }),
+    P('cherry','Cherry',{ foliage:82, skywash:72, depth:22, warmth:10, exposure:-2, contrast:26, fade:6, bloom:22, grain:14, shadow:-14, highlight:28, vibrance:34, saturation:10, vignette:32, tint:-8 }),
+    P('slowdance','Slow Dance',{ foliage:70, skywash:34, depth:44, warmth:30, exposure:-18, contrast:16, fade:14, bloom:54, grain:26, shadow:-34, highlight:46, vibrance:14, leak:34, vignette:48, tint:-3 }),
+  ],
+},
+
+{
+  id:'party', name:'Party', cat:'Occasions', icon:'\u{1F389}',
+  head:'Turn the<br />night up',
+  sub:'Kills the green cast indoor light leaves behind and lets colour shout.',
+  words:{ shift:['Warm up','Warm up','Clears the green cast off indoor light'],
+          wash:['Pop','Pop','Pushes the cool colours loud'],
+          mute:['Toned down','Toned','Drains colour evenly'],
+          leak:['Party light','Light','A coloured light somewhere behind you'] },
+  ico:{ foliage:'star', skywash:'bolt' },
+  theme:{ a:'#f2495f', al:'#ffd166', r:'#c21d6a', bg:'#120f14', bg2:'#18141c',
+          p:'#1e1924', p2:'#26202c', ln:'255,209,102', ink:'#330816',
+          g1:'138,43,226', g2:'242,73,95' },
+  backdrops:['ink','candy','plum','white','midnight','blush','amber','char'],
+  engine:{
+    shift:{ lo:58, hi:172, fIn:24, fOut:26, tLo:44, tHi:30, gain:1.2,
+            deepAt:64, deepShift:-4, deepSat:0.18, sat:-0.12, val:0.12,
+            land:{ lo:340, hi:85, fIn:25, fOut:30 } },
+    wash:{ lo:176, hi:288, fIn:20, fOut:24, to:248, hueAmt:0.35, desat:-0.48, lift:0.06 },
+    keep:[[0,1],[90,.9],[180,1],[270,.9]],
+    tone:{ leak:[0.30,0.14,0.28], bloom:[1.14,0.86,1.00] },
+  },
+  presets:[
+    P('confetti','Confetti',{ foliage:22, skywash:56, warmth:12, exposure:8, contrast:22, fade:8, bloom:26, grain:12, shadow:-10, highlight:28, vibrance:38, saturation:12, vignette:18 }),
+    P('birthday','Birthday',{ foliage:58, skywash:40, warmth:26, exposure:12, contrast:14, fade:14, bloom:38, grain:14, shadow:-20, highlight:40, vibrance:30, leak:22, vignette:16, tint:3 }),
+    P('disco','Disco',{ foliage:36, skywash:76, depth:48, warmth:-6, exposure:-18, contrast:32, fade:4, bloom:56, grain:24, shadow:34, vibrance:40, saturation:16, leak:34, vignette:52, tint:-6 }),
+    P('balloons','Balloons',{ foliage:32, skywash:48, exposure:18, contrast:10, fade:20, bloom:30, grain:10, highlight:22, vibrance:44, saturation:14, vignette:10 }),
+    P('cake','Cake',{ foliage:44, skywash:24, warmth:36, exposure:6, contrast:8, fade:24, bloom:44, grain:18, shadow:-28, highlight:44, vibrance:24, leak:30, vignette:22, tint:4 }),
+    P('lastdance','Last Dance',{ foliage:40, skywash:62, depth:54, warmth:16, exposure:-22, contrast:26, fade:10, bloom:48, grain:34, shadow:-24, highlight:46, vibrance:26, leak:40, vignette:56, tint:-4 }),
+  ],
+},
+
+/* ===================== ANYTIME ========================================== */
+{
+  id:'everyday', name:'Everyday', cat:'Anytime', icon:'✨',
+  head:'Just make it<br />look better',
+  sub:'A clean, flattering grade for any photo, any month of the year.',
+  words:{ shift:['Greens','Greens','Settles foliage into a natural deep green'],
+          wash:['Sky','Sky','Cleans the sky and gives it back its blue'],
+          mute:['Muted','Muted','Drains colour evenly'],
+          leak:['Soft light','Light','A gentle flare across the frame'] },
+  ico:{ foliage:'leaf', skywash:'cloud' },
+  theme:{ a:'#d9b47c', al:'#efd5ac', r:'#9c7a4e', bg:'#141311', bg2:'#1a1917',
+          p:'#201e1b', p2:'#282521', ln:'239,213,172', ink:'#2c2416',
+          g1:'156,122,78', g2:'217,180,124' },
+  backdrops:['white','cream','linen','paper','char','slate','sage','ink'],
+  engine:{
+    shift:{ lo:58, hi:178, fIn:26, fOut:24, tLo:100, tHi:148, gain:1.0,
+            deepAt:70, deepShift:4, deepSat:0.14, sat:0.20, val:-0.06,
+            land:{ lo:60, hi:200, fIn:35, fOut:40 } },
+    wash:{ lo:178, hi:272, fIn:22, fOut:26, to:212, hueAmt:0.30, desat:-0.22, lift:-0.14 },
+    keep:[[0,1],[180,1]],
+    tone:{ leak:[0.26,0.22,0.16] },
+  },
+  presets:[
+    P('clean','Clean',{ foliage:34, skywash:40, contrast:12, fade:4, grain:6, highlight:12, vibrance:18, vignette:10 }),
+    P('bright','Bright',{ foliage:28, skywash:34, exposure:14, contrast:10, fade:10, bloom:16, grain:6, shadow:10, highlight:18, vibrance:22, vignette:8 }),
+    P('softfilm','Soft Film',{ foliage:30, skywash:22, mute:18, warmth:16, exposure:-2, contrast:-6, fade:38, bloom:26, grain:34, shadow:-18, highlight:24, vibrance:8, saturation:-10, vignette:24, tint:3 }),
+    P('rich','Rich',{ foliage:52, skywash:56, depth:18, warmth:8, contrast:26, fade:2, grain:8, shadow:-8, highlight:20, vibrance:32, saturation:8, vignette:24 }),
+    P('daylight','Daylight',{ foliage:40, skywash:48, warmth:-10, exposure:8, contrast:16, fade:6, grain:6, shadow:16, highlight:14, vibrance:24, vignette:12, tint:-3 }),
+    P('portrait','Portrait',{ foliage:24, skywash:18, warmth:14, exposure:4, contrast:6, fade:18, bloom:30, grain:14, shadow:-14, highlight:30, vibrance:14, saturation:-4, vignette:26, tint:2 }),
+  ],
+},
+
+{
+  id:'noir', name:'Noir', cat:'Anytime', icon:'\u{1F3A9}',
+  head:'Black, white<br />and nothing else',
+  sub:'A proper darkroom grade — darken the sky, open the skin, tone the print.',
+  words:{ shift:['Dark sky','Dark sky','Drops blues the way a red filter does'],
+          wash:['Open skin','Open','Lifts the warm half of the frame'],
+          mute:['Drain','Drain','Takes colour out evenly'],
+          leak:['Lamp','Lamp','A hard light raking across the frame'] },
+  ico:{ foliage:'moon', skywash:'sun' },
+  theme:{ a:'#b9b2a8', al:'#e4ded5', r:'#6a645c', bg:'#101010', bg2:'#161616',
+          p:'#1b1b1b', p2:'#232323', ln:'228,222,213', ink:'#171717',
+          g1:'106,100,92', g2:'185,178,168' },
+  backdrops:['ink','char','white','slate','paper','linen','midnight','cream'],
+  engine:{
+    shift:{ lo:160, hi:292, fIn:28, fOut:30, move:false, gain:1.0,
+            deepAt:70, deepShift:0, deepSat:-0.25, sat:-0.55, val:-0.42,
+            land:{ lo:150, hi:300, fIn:12, fOut:12 } },
+    wash:{ lo:4, hi:84, fIn:16, fOut:24, hueAmt:0, desat:0.42, lift:0.32 },
+    keep:[[0,1],[180,1]],
+    tone:{ leak:[0.26,0.26,0.26], warm:[0.075,0.034,-0.060], cool:[-0.080,-0.016,0.130],
+           high:[0.120,0.110,0.080], bloom:[1.0,1.0,1.0] },
+  },
+  presets:[
+    P('classic','Classic Noir',{ foliage:90, skywash:58, depth:30, exposure:-6, contrast:40, fade:4, grain:34, saturation:-100, shadow:-10, vignette:48 }),
+    P('silver','Silver',{ foliage:46, skywash:40, contrast:24, fade:10, grain:22, saturation:-100, shadow:14, highlight:10, vignette:24 }),
+    P('sepia','Sepia',{ foliage:40, skywash:56, mute:30, warmth:18, exposure:-4, contrast:16, fade:30, bloom:22, grain:46, shadow:-54, highlight:36, saturation:-86, vignette:40, tint:6 }),
+    P('highkey','High Key',{ foliage:20, skywash:70, exposure:22, contrast:-14, fade:36, bloom:34, grain:16, saturation:-100, highlight:14, vignette:6 }),
+    P('grit','Grit',{ foliage:94, skywash:30, depth:46, exposure:-10, contrast:48, fade:0, grain:72, saturation:-100, shadow:-6, vignette:58 }),
+    P('bluesteel','Blue Steel',{ foliage:58, skywash:44, depth:24, warmth:-18, contrast:30, fade:12, grain:28, saturation:-92, shadow:52, vignette:38, tint:-6 }),
+  ],
+},
+
+{
+  id:'pastel', name:'Pastel', cat:'Anytime', icon:'\u{1F9C1}',
+  head:'Soft, pale<br />and dreaming',
+  sub:'Colour turned down and light turned up, until nothing has an edge.',
+  words:{ shift:['Dreamy','Dreamy','Softens greens into pale sage'],
+          wash:['Periwinkle','Peri','Floats the blues up into pale lilac'],
+          mute:['Powdered','Powder','Takes colour down to a whisper'],
+          leak:['Haze','Haze','A pale wash across the frame'] },
+  ico:{ foliage:'flower', skywash:'cloud' },
+  theme:{ a:'#c9a7e0', al:'#e8d2f5', r:'#f0a9a0', bg:'#15121a', bg2:'#1b1821',
+          p:'#211d28', p2:'#292433', ln:'232,210,245', ink:'#2c1a3a',
+          g1:'240,169,160', g2:'201,167,224' },
+  backdrops:['white','blush','candy','mint','ice','cream','linen','sage'],
+  engine:{
+    shift:{ lo:52, hi:192, fIn:26, fOut:26, tLo:95, tHi:162, gain:1.0,
+            deepAt:70, deepShift:0, deepSat:-0.30, sat:-0.48, val:0.32,
+            land:{ lo:55, hi:210, fIn:35, fOut:40 } },
+    wash:{ lo:172, hi:286, fIn:24, fOut:26, to:238, hueAmt:0.35, desat:0.58, lift:0.46 },
+    keep:[[0,.9],[62,.7],[182,.8],[300,1]],
+    tone:{ leak:[0.28,0.24,0.28], warm:[0.070,0.030,-0.030], cool:[-0.060,-0.010,0.110],
+           high:[0.130,0.095,0.045], bloom:[1.05,0.95,1.05] },
+  },
+  presets:[
+    P('cotton','Cotton Candy',{ foliage:56, skywash:62, mute:34, exposure:20, contrast:-18, fade:48, bloom:46, grain:12, shadow:-12, highlight:18, vibrance:10, saturation:-18, vignette:6, tint:-5 }),
+    P('dreamy','Dreamy',{ foliage:44, skywash:48, mute:22, warmth:10, exposure:14, contrast:-10, fade:40, bloom:58, grain:16, shadow:-14, highlight:28, saturation:-12, leak:26, vignette:10 }),
+    P('softserve','Soft Serve',{ foliage:38, skywash:40, mute:44, warmth:16, exposure:16, contrast:-14, fade:52, bloom:38, grain:22, shadow:-22, highlight:24, saturation:-30, vignette:8, tint:4 }),
+    P('daydream','Daydream',{ foliage:66, skywash:70, mute:28, exposure:10, contrast:-6, fade:34, bloom:50, grain:18, shadow:20, highlight:16, vibrance:14, saturation:-14, leak:20, vignette:12, tint:-7 }),
+    P('powder','Powder',{ foliage:50, skywash:54, mute:56, exposure:18, contrast:-20, fade:56, bloom:30, grain:28, shadow:8, saturation:-40, vignette:4 }),
+    P('sorbet','Sorbet',{ foliage:34, skywash:36, mute:16, warmth:20, exposure:12, contrast:-4, fade:36, bloom:42, grain:14, shadow:-18, highlight:32, vibrance:22, vignette:10, tint:-3 }),
+  ],
+},
+
+{
+  id:'coastal', name:'Coastal', cat:'Anytime', icon:'\u{1F41A}',
+  head:'Salt, sand<br />and daylight',
+  sub:'Greens bleach out to seagrass and the water turns clean aqua.',
+  words:{ shift:['Seagrass','Seagrass','Bleaches greens toward dry grass'],
+          wash:['Ocean','Ocean','Cleans the water into clear aqua'],
+          mute:['Weathered','Weathered','Drains colour but keeps sea and sand'],
+          leak:['Glare','Glare','Bright light off the water'] },
+  ico:{ foliage:'leaf', skywash:'wave' },
+  theme:{ a:'#5fb0c4', al:'#a9e0ec', r:'#2d7e95', bg:'#101416', bg2:'#161b1e',
+          p:'#1b2124', p2:'#222a2e', ln:'152,214,228', ink:'#06252d',
+          g1:'217,187,142', g2:'95,176,196' },
+  backdrops:['white','linen','ice','sage','lagoon','cream','paper','slate'],
+  engine:{
+    shift:{ lo:48, hi:178, fIn:24, fOut:26, tLo:58, tHi:106, gain:1.1,
+            deepAt:68, deepShift:-4, deepSat:-0.20, sat:-0.36, val:0.24,
+            land:{ lo:35, hi:190, fIn:30, fOut:35 } },
+    wash:{ lo:168, hi:278, fIn:20, fOut:28, to:192, hueAmt:0.55, desat:-0.16, lift:0.14 },
+    keep:[[0,.6],[36,.9],[72,.5],[142,.4],[182,1],[222,1],[282,.3]],
+    tone:{ leak:[0.28,0.28,0.30], cool:[-0.085,-0.006,0.140], bloom:[1.0,1.02,1.0] },
+  },
+  presets:[
+    P('saltair','Salt Air',{ foliage:54, skywash:58, exposure:14, warmth:-8, contrast:10, fade:22, bloom:22, grain:14, shadow:22, highlight:14, vibrance:18, saturation:-6, vignette:10 }),
+    P('driftwood','Driftwood',{ foliage:70, skywash:34, mute:36, warmth:12, exposure:8, contrast:4, fade:34, bloom:18, grain:30, shadow:-14, highlight:22, saturation:-22, vignette:22, tint:3 }),
+    P('lagoon','Lagoon',{ foliage:44, skywash:84, exposure:10, warmth:-14, contrast:20, fade:8, bloom:18, grain:10, shadow:30, highlight:12, vibrance:30, saturation:8, vignette:14, tint:-5 }),
+    P('dune','Dune',{ foliage:82, skywash:26, mute:44, warmth:22, exposure:16, contrast:-4, fade:40, bloom:28, grain:26, shadow:-20, highlight:30, saturation:-24, leak:26, vignette:16, tint:4 }),
+    P('boardwalk','Boardwalk',{ foliage:48, skywash:46, mute:18, warmth:26, exposure:6, contrast:14, fade:26, bloom:34, grain:24, shadow:-22, highlight:38, vibrance:16, leak:30, vignette:24, tint:3 }),
+    P('overcast','Overcast',{ foliage:60, skywash:40, mute:30, depth:16, warmth:-16, exposure:4, contrast:-8, fade:30, bloom:16, grain:20, shadow:34, saturation:-18, vignette:20, tint:-4 }),
+  ],
+},
+
+/* ===================== RETRO ============================================ */
+{
+  id:'thrift', name:'Thrift Shop', cat:'Retro', icon:'\u{1F455}',
+  head:'Found in<br />a shoebox',
+  sub:'Mustard, avocado and a layer of dust — the bottom of a thrift store bin.',
+  words:{ shift:['Mustard','Mustard','Turns greens to olive and mustard'],
+          wash:['Faded sky','Faded','Dusts the blue down to grey-teal'],
+          mute:['Dusty colour','Dusty','Drains colour but keeps the mustards'],
+          leak:['Light leak','Leak','Yellowed light down the edge of the roll'] },
+  ico:{ foliage:'leaf', skywash:'cloud' },
+  theme:{ a:'#c99a3e', al:'#e3bc6a', r:'#7d6b33', bg:'#14120d', bg2:'#1a1711',
+          p:'#1f1b14', p2:'#27221a', ln:'227,188,106', ink:'#2b2208',
+          g1:'125,107,51', g2:'201,154,62' },
+  backdrops:['kraft','paper','espresso','sage','linen','rust','amber','char'],
+  engine:{
+    shift:{ lo:48, hi:184, fIn:22, fOut:26, tLo:50, tHi:70, gain:1.3,
+            deepAt:60, deepShift:-6, deepSat:0.30, sat:0.26, val:-0.08,
+            land:{ lo:25, hi:105, fIn:22, fOut:30 } },
+    wash:{ lo:168, hi:284, fIn:22, fOut:28, to:198, hueAmt:0.45, desat:0.56, lift:0.22 },
+    keep:[[0,.8],[20,1],[62,1],[112,.4],[182,.2],[300,.4]],
+    tone:{ leak:[0.32,0.26,0.08], warm:[0.080,0.038,-0.060], high:[0.165,0.095,-0.055],
+           bloom:[1.12,0.92,0.60] },
+  },
+  presets:[
+    P('kodachrome','Kodachrome',{ foliage:58, skywash:40, mute:20, warmth:24, exposure:-4, contrast:22, fade:18, bloom:18, grain:38, shadow:-26, highlight:30, vibrance:16, saturation:-8, leak:14, vignette:34, tint:5 }),
+    P('avocado','Avocado',{ foliage:88, skywash:56, mute:36, depth:22, warmth:18, exposure:-6, contrast:8, fade:30, bloom:22, grain:46, shadow:-20, highlight:26, saturation:-20, leak:18, vignette:40, tint:7 }),
+    P('yardsale','Yard Sale',{ foliage:66, skywash:70, mute:52, depth:16, warmth:30, exposure:2, contrast:-10, fade:48, bloom:28, grain:62, shadow:-32, highlight:28, saturation:-32, leak:26, vignette:36, tint:8 }),
+    P('basement','Church Basement',{ foliage:74, skywash:30, mute:44, depth:44, warmth:38, exposure:-18, contrast:12, fade:26, bloom:34, grain:52, shadow:-46, highlight:38, saturation:-22, leak:10, vignette:52, tint:9 }),
+    P('polaroid77','Polaroid ’77',{ foliage:50, skywash:62, mute:30, warmth:20, exposure:10, contrast:-16, fade:58, bloom:38, grain:44, shadow:-28, highlight:22, saturation:-16, leak:22, vignette:28, tint:6 }),
+    P('denim','Denim',{ foliage:44, skywash:20, mute:38, depth:18, warmth:-12, exposure:-2, contrast:18, fade:34, bloom:16, grain:48, shadow:44, saturation:-24, vignette:38, tint:-4 }),
+  ],
+},
+
+{
+  id:'y2k', name:'Y2K Flash', cat:'Retro', icon:'\u{1F4BF}',
+  head:'Shot on a<br />cheap digicam',
+  sub:'Direct flash, electric cyan, blown highlights and a hard falloff.',
+  words:{ shift:['Digicam','Digicam','Pushes greens toward cheap sensor cyan'],
+          wash:['Cyan','Cyan','Electrifies the blues'],
+          mute:['Washed','Washed','Drains colour but keeps the cyans'],
+          leak:['Flash','Flash','A hard white burst from the front'] },
+  ico:{ foliage:'bolt', skywash:'bolt' },
+  theme:{ a:'#45d0d8', al:'#9af2f7', r:'#2a8d9e', bg:'#0d1214', bg2:'#131a1d',
+          p:'#182024', p2:'#1f292e', ln:'138,240,245', ink:'#042227',
+          g1:'154,167,180', g2:'69,208,216' },
+  backdrops:['white','ice','slate','char','midnight','lagoon','ink','linen'],
+  engine:{
+    shift:{ lo:56, hi:196, fIn:24, fOut:26, tLo:132, tHi:178, gain:1.3,
+            deepAt:64, deepShift:6, deepSat:0.26, sat:0.34, val:0.06,
+            land:{ lo:100, hi:215, fIn:28, fOut:32 } },
+    wash:{ lo:172, hi:276, fIn:20, fOut:26, to:188, hueAmt:0.60, desat:-0.34, lift:0.10 },
+    keep:[[0,.8],[42,.6],[152,1],[202,1],[282,.5]],
+    tone:{ leak:[0.34,0.34,0.34], cool:[-0.090,-0.004,0.150], high:[0.140,0.130,0.090],
+           bloom:[1.0,1.05,1.05] },
+  },
+  presets:[
+    P('directflash','Direct Flash',{ foliage:46, skywash:40, exposure:14, contrast:34, fade:2, bloom:30, grain:16, shadow:24, highlight:10, vibrance:18, saturation:6, vignette:52, tint:-5 }),
+    P('camcorder','Camcorder',{ foliage:72, skywash:56, mute:18, depth:14, warmth:-18, contrast:26, fade:14, bloom:24, grain:40, shadow:40, vibrance:22, saturation:-6, vignette:40, tint:-9 }),
+    P('myspace','MySpace',{ foliage:40, skywash:66, depth:26, exposure:6, contrast:38, fade:0, bloom:40, grain:22, shadow:34, highlight:16, vibrance:24, saturation:4, vignette:56, tint:-7 }),
+    P('mall','Mall',{ foliage:34, skywash:30, mute:26, warmth:16, exposure:18, contrast:16, fade:24, bloom:34, grain:26, shadow:-14, highlight:28, saturation:-10, leak:28, vignette:34, tint:3 }),
+    P('disposable','Disposable',{ foliage:52, skywash:24, mute:30, warmth:26, exposure:8, contrast:20, fade:28, bloom:26, grain:58, shadow:-24, highlight:32, saturation:-14, leak:20, vignette:46, tint:6 }),
+    P('screensaver','Screensaver',{ foliage:66, skywash:82, depth:22, warmth:-24, contrast:32, fade:4, bloom:36, grain:14, shadow:46, vibrance:24, saturation:4, vignette:44, tint:-12 }),
+  ],
+},
+
+{
+  id:'neon', name:'Neon Nights', cat:'Retro', icon:'\u{1F3AE}',
+  head:'Wet streets,<br />loud signs',
+  sub:'Greens go electric, blues go magenta, and nothing stays quiet.',
+  words:{ shift:['Toxic glow','Glow','Turns greens electric teal'],
+          wash:['Neon','Neon','Drags the blues into magenta and violet'],
+          mute:['Dimmed','Dimmed','Drains colour but keeps the signs'],
+          leak:['Sign glow','Sign','A magenta sign just out of frame'] },
+  ico:{ foliage:'bolt', skywash:'moon' },
+  theme:{ a:'#ff3fa4', al:'#ff86c8', r:'#30e0e0', bg:'#0b0a12', bg2:'#110f1a',
+          p:'#161320', p2:'#1e1a2b', ln:'255,134,200', ink:'#2a0320',
+          g1:'48,224,224', g2:'255,63,164' },
+  backdrops:['ink','midnight','plum','char','candy','slate','espresso','lagoon'],
+  engine:{
+    shift:{ lo:52, hi:198, fIn:22, fOut:26, tLo:158, tHi:186, gain:1.45,
+            deepAt:58, deepShift:8, deepSat:0.38, sat:0.62, val:-0.14,
+            land:{ lo:130, hi:220, fIn:28, fOut:34 } },
+    wash:{ lo:178, hi:290, fIn:20, fOut:26, to:294, hueAmt:0.70, desat:-0.48, lift:-0.10 },
+    keep:[[0,.6],[32,.5],[102,.3],[178,1],[202,1],[252,.5],[292,1],[332,.9]],
+    tone:{ leak:[0.30,0.07,0.30], warm:[0.090,0.014,-0.040], cool:[-0.070,-0.030,0.165],
+           high:[0.150,0.060,0.060], bloom:[1.15,0.80,1.15] },
+  },
+  presets:[
+    P('neonnights','Neon Nights',{ foliage:66, skywash:78, depth:52, warmth:-10, exposure:-20, contrast:30, fade:6, bloom:52, grain:26, shadow:40, vibrance:24, saturation:4, leak:30, vignette:54, tint:-6 }),
+    P('synthwave','Synthwave',{ foliage:58, skywash:88, depth:44, warmth:8, exposure:-14, contrast:28, fade:12, bloom:62, grain:22, shadow:-22, highlight:40, vibrance:38, saturation:18, leak:44, vignette:50, tint:-10 }),
+    P('arcade','Arcade',{ foliage:72, skywash:60, depth:38, warmth:-16, exposure:-10, contrast:34, fade:0, bloom:44, grain:30, shadow:48, vibrance:26, saturation:6, vignette:46, tint:-8 }),
+    P('afterhours','After Hours',{ foliage:44, skywash:52, mute:30, depth:60, warmth:14, exposure:-26, contrast:24, fade:16, bloom:48, grain:40, shadow:-30, highlight:46, vibrance:18, leak:36, vignette:62, tint:4 }),
+    P('chrome','Chrome',{ foliage:64, skywash:40, mute:46, depth:30, warmth:-22, exposure:-6, contrast:38, fade:10, bloom:34, grain:24, shadow:54, saturation:-26, vignette:44, tint:-12 }),
+    P('vhs','VHS',{ foliage:70, skywash:66, mute:24, depth:26, warmth:-6, exposure:-4, contrast:18, fade:34, bloom:40, grain:66, shadow:30, vibrance:26, saturation:4, leak:26, vignette:40, tint:-9 }),
+  ],
+},
+
+{
+  id:'technicolor', name:'Technicolor', cat:'Retro', icon:'\u{1F39E}️',
+  head:'Filmed in<br />glorious colour',
+  sub:'Three-strip richness: emerald foliage, deep azure sky, ruby everything else.',
+  words:{ shift:['Emerald','Emerald','Deepens greens into jewel colour'],
+          wash:['Azure','Azure','Fills the sky with rich blue'],
+          mute:['Toned down','Toned','Drains colour evenly'],
+          leak:['Studio light','Studio','A warm key light raking in'] },
+  ico:{ foliage:'leaf', skywash:'sun' },
+  theme:{ a:'#e03a3a', al:'#f7b85a', r:'#a81d2b', bg:'#13100f', bg2:'#191514',
+          p:'#1f1a18', p2:'#27211e', ln:'245,162,77', ink:'#300808',
+          g1:'29,122,79', g2:'224,58,58' },
+  backdrops:['cream','ink','rust','forest','espresso','amber','white','plum'],
+  engine:{
+    shift:{ lo:52, hi:188, fIn:24, fOut:26, tLo:118, tHi:156, gain:1.35,
+            deepAt:62, deepShift:4, deepSat:0.36, sat:0.66, val:-0.10,
+            land:{ lo:85, hi:215, fIn:30, fOut:34 } },
+    wash:{ lo:172, hi:278, fIn:22, fOut:26, to:218, hueAmt:0.35, desat:-0.55, lift:-0.12 },
+    keep:[[0,1],[62,.85],[122,1],[202,1],[302,.9]],
+    tone:{ leak:[0.32,0.24,0.14], high:[0.185,0.085,-0.060], bloom:[1.14,0.90,0.78] },
+  },
+  presets:[
+    P('technicolor','Technicolor',{ foliage:70, skywash:70, warmth:10, contrast:26, fade:4, bloom:20, grain:14, shadow:-12, highlight:26, vibrance:28, saturation:4, vignette:26 }),
+    P('matinee','Matinee',{ foliage:56, skywash:48, warmth:22, exposure:4, contrast:18, fade:18, bloom:32, grain:26, shadow:-24, highlight:36, vibrance:24, leak:22, vignette:30, tint:4 }),
+    P('studio','Studio',{ foliage:48, skywash:34, depth:20, warmth:16, exposure:-4, contrast:32, fade:6, bloom:26, grain:16, shadow:-18, highlight:40, vibrance:22, leak:30, vignette:38, tint:3 }),
+    P('saturated','Glorious',{ foliage:82, skywash:86, contrast:28, fade:0, bloom:16, grain:10, shadow:-8, highlight:22, vibrance:30, saturation:8, vignette:22 }),
+    P('epic','Epic',{ foliage:66, skywash:62, depth:40, warmth:14, exposure:-14, contrast:38, fade:4, bloom:30, grain:22, shadow:-28, highlight:42, vibrance:28, saturation:8, leak:18, vignette:48, tint:4 }),
+    P('romance','Romance',{ foliage:40, skywash:44, warmth:28, exposure:8, contrast:10, fade:22, bloom:46, grain:20, shadow:-30, highlight:48, vibrance:20, leak:34, vignette:28, tint:5 }),
+  ],
+},
 ];
+
+const VIBE_CATS = ['Seasons', 'Occasions', 'Anytime', 'Retro'];
+const vibeById = id => VIBES.find(v => v.id === id) || VIBES[0];
+
+let vibeId = 'autumn';
+let vibe = VIBES[0];
+/* The looks on offer are whichever vibe is loaded, plus a way back out. */
+let PRESETS = vibe.presets.concat([{ id:'none', name:'Original', s:Object.assign({}, NEUTRAL) }]);
 
 /* ---- helpers ----------------------------------------------------------- */
 const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -850,21 +1554,38 @@ function buildTables(s) {
   const white = 1 - f * 0.045;
   const sh = s.shadow / 100;
 
+  // Everything hue-selective comes from the vibe, as lookup tables built once
+  // and reused: which hues the signature move grabs, where it drags them,
+  // where it counts as having landed, and what Dusty is forbidden to drain.
+  const V = vibeTables(vibe);
+  const sp = V.sh, wp = V.wa, tn = V.tn;
+  const deepAt = sp.deepAt / 100;
+
   return {
     inR, inG, inB, cur,
     folAmt: s.foliage / 100,
-    folHue: Math.min(1, (s.foliage / 100) * 1.55),
-    folDeep: s.foliage > 64.5 ? (s.foliage / 100 - 0.645) / 0.355 : 0,
+    folHue: Math.min(1, (s.foliage / 100) * sp.gain),
+    folDeep: s.foliage > sp.deepAt ? (s.foliage / 100 - deepAt) / (1 - deepAt) : 0,
+    folW: V.folW, folT: V.folT, folL: V.folL,
+    folShift: sp.deepShift, folSat: sp.sat, folDeepSat: sp.deepSat, folVal: sp.val,
+    folDir: sp.dir,
     skyAmt: s.skywash / 100,
-    muteAmt: s.mute / 100,
+    skyW: V.skyW, skyT: V.skyT,
+    skyHue: wp.hueAmt, skyDesat: wp.desat, skyLift: wp.lift,
+    muteAmt: s.mute / 100, keepA: V.keepA,
     vibAmt: s.vibrance / 100,
     satAmt: s.saturation / 100,
     hiAmt: s.highlight / 100,
+    hiR: tn.high[0], hiG: tn.high[1], hiB: tn.high[2],
     shAmt: Math.abs(sh), shWarm: sh < 0,
+    swR: tn.warm[0], swG: tn.warm[1], swB: tn.warm[2],
+    scR: tn.cool[0], scG: tn.cool[1], scB: tn.cool[2],
     liftR, liftG, liftB,
     gainR: white - liftR, gainG: white - liftG, gainB: white - liftB,
     bloomAmt: s.bloom / 100,
+    blR: tn.bloom[0], blG: tn.bloom[1], blB: tn.bloom[2],
     leakAmt: s.leak / 100,
+    lkR: tn.leak[0], lkG: tn.leak[1], lkB: tn.leak[2],
     vigAmt: (s.vignette / 100) * 0.72,
     grainAmt: (s.grain / 100) * 0.17,
     strength: s.strength / 100,
@@ -877,9 +1598,13 @@ function buildTables(s) {
    locking up the UI thread. */
 function gradeBand(src, dst, w, h, T, y0, y1, dxs, bloom) {
   const { inR, inG, inB, cur, folAmt, folHue, folDeep, skyAmt, muteAmt,
-          vibAmt, satAmt, hiAmt, shAmt, shWarm,
+          folW, folT, folL, folShift, folSat, folDeepSat, folVal, folDir,
+          skyW, skyT, skyHue, skyDesat, skyLift, keepA,
+          vibAmt, satAmt, hiAmt, hiR, hiG, hiB, shAmt, shWarm,
+          swR, swG, swB, scR, scG, scB,
           liftR, liftG, liftB, gainR, gainG, gainB,
-          bloomAmt, leakAmt, vigAmt, grainAmt, strength, hsv } = T;
+          bloomAmt, blR, blG, blB, leakAmt, lkR, lkG, lkB,
+          vigAmt, grainAmt, strength, hsv } = T;
   const oneMinus = 1 - strength;
   const useBloom = bloomAmt > 0 && bloom;
 
@@ -940,49 +1665,66 @@ function gradeBand(src, dst, w, h, T, y0, y1, dxs, bloom) {
           // scaled by this, so near-neutrals are left completely alone.
           const chroma = ssat < 0.10 ? 0 : ssat < 0.22 ? (ssat - 0.10) / 0.12 : 1;
 
-          // Greens -> autumn. Yellow-greens land on amber, deep greens on rust.
-          // The window closes well short of teal: a partial rotation lands in
-          // vivid yellow-green, which is the last thing this filter should make.
-          if (folAmt > 0 && chroma > 0 && sh > 45 && sh < 148) {
-            let wt;
-            if (sh < 72)        wt = (sh - 45) / 27;
-            else if (sh <= 138) wt = 1;
-            else                wt = 1 - (sh - 138) / 10;
-            wt = wt * wt * (3 - 2 * wt) * chroma;
-            if (wt > 0) {
-              const m = folHue * wt;
-              const target = (38 - 24 * ((sh - 45) / 107)) - folDeep * 11;
-              hh += (target - hh) * m;
-              // Only pay out the chroma boost to the extent the pixel actually
-              // arrived somewhere warm; a half-turned green must not get louder.
-              const warm = hh < 50 ? 1 : hh < 75 ? (75 - hh) / 25 : 0;
-              sat *= 1 + (0.62 * m + 0.52 * folDeep * wt) * warm * (1 - sat * 0.35);
-              val += (1 - val) * 0.10 * m * warm;
+          // The tables are one entry per whole degree, but hue is continuous:
+          // read between the two neighbouring bins, or the ten degree feather
+          // at the edge of a window becomes a ten step staircase and a smooth
+          // sweep of foliage bands.
+          const hq = sh < 0 ? -1 : sh >= 360 ? 0 : sh | 0;
+          const hq2 = hq === 359 ? 0 : hq + 1;
+          const hfr = hq < 0 ? 0 : sh - hq;
+
+          // The vibe's signature move. folW says how much of this hue it owns,
+          // folT where that hue is headed; autumn reads greens and answers
+          // amber, Christmas reads them and answers fir. The window closes
+          // short of the next family on purpose -- a half-finished rotation
+          // lands somewhere nobody asked for.
+          const folWt = hq < 0 ? 0 : folW[hq] + (folW[hq2] - folW[hq]) * hfr;
+          if (folAmt > 0 && chroma > 0 && folWt > 0) {
+            const wt = folWt * chroma;
+            const m = folHue * wt;
+            let target = folT[hq] + folDeep * folShift;
+            if (target < 0) target += 360; else if (target >= 360) target -= 360;
+            let dh = target - hh;
+            if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+            // The short way round is usually right, but not always: dragging a
+            // green to rose the short way goes through yellow, and a photo
+            // caught halfway is olive. Going the long way it passes teal, blue
+            // and violet, every one of which is a colour someone would keep.
+            if (folDir > 0 && dh < 0) dh += 360;
+            else if (folDir < 0 && dh > 0) dh -= 360;
+            hh += dh * m;
+            if (hh < 0) hh += 360; else if (hh >= 360) hh -= 360;
+            // Only pay out the chroma boost to the extent the pixel actually
+            // arrived where the vibe wanted it; a half-turned green must not
+            // get louder on its way past.
+            const land = folL[hh | 0];
+            if (land > 0) {
+              sat *= 1 + (folSat * m + folDeepSat * folDeep * wt) * land * (1 - sat * 0.35);
+              val += (1 - val) * folVal * m * land;
             }
           }
 
-          // Blue sky bleached toward the pale cream of an overcast afternoon.
-          if (skyAmt > 0 && chroma > 0 && sh > 174 && sh < 278) {
-            let wt;
-            if (sh < 200)       wt = (sh - 174) / 26;
-            else if (sh <= 252) wt = 1;
-            else                wt = 1 - (sh - 252) / 26;
-            wt = wt * wt * (3 - 2 * wt) * chroma;
-            if (wt > 0) {
-              const m = skyAmt * wt;
-              sat *= 1 - m * 0.94;
-              val += (1 - val) * m * 0.40;
+          // The second band: autumn bleaches sky to cream, Y2K electrifies it,
+          // noir uses it to open up skin. Negative desat enriches instead of
+          // draining; negative lift darkens instead of lifting.
+          const skyWt = hq < 0 ? 0 : skyW[hq] + (skyW[hq2] - skyW[hq]) * hfr;
+          if (skyAmt > 0 && chroma > 0 && skyWt > 0) {
+            const m = skyAmt * skyWt * chroma;
+            if (skyHue > 0) {
+              let dh = skyT[hq] - hh;
+              if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+              hh += dh * m * skyHue;
+              if (hh < 0) hh += 360; else if (hh >= 360) hh -= 360;
             }
+            sat *= 1 - m * skyDesat;
+            if (skyLift >= 0) val += (1 - val) * m * skyLift;
+            else              val *= 1 + m * skyLift;
           }
 
-          // Drain colour, but let the rusts and oranges keep most of theirs.
+          // Drain colour, but let the hues the vibe is built on keep theirs:
+          // autumn's rusts, neon's magenta, Christmas's red and green.
           if (muteAmt > 0) {
-            let keep;
-            if (hh < 6)        keep = 0.35 + 0.65 * (hh / 6);
-            else if (hh <= 46) keep = 1;
-            else if (hh < 95)  keep = 1 - (hh - 46) / 49;
-            else               keep = 0;
-            sat *= 1 - muteAmt * 0.82 * (1 - keep * 0.62);
+            sat *= 1 - muteAmt * 0.82 * (1 - keepA[hh | 0] * 0.62);
           }
 
           // Vibrance lifts muted colour, but has to leave near-neutrals alone
@@ -1017,14 +1759,14 @@ function gradeBand(src, dst, w, h, T, y0, y1, dxs, bloom) {
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
       if (shAmt > 0) {
         const sw = (1 - lum) * (1 - lum) * shAmt;
-        if (shWarm) { r += sw * 0.085; g += sw * 0.030; b -= sw * 0.072; }
-        else        { r -= sw * 0.095; g -= sw * 0.012; b += sw * 0.155; }
+        if (shWarm) { r += sw * swR; g += sw * swG; b += sw * swB; }
+        else        { r += sw * scR; g += sw * scG; b += sw * scB; }
       }
       if (hiAmt > 0) {
         const hw = lum * lum * hiAmt;
-        r += hw * 0.175 * (1 - r * 0.62);
-        g += hw * 0.078 * (1 - g * 0.62);
-        b -= hw * 0.070;
+        r += hw * hiR * (1 - r * 0.62);
+        g += hw * hiG * (1 - g * 0.62);
+        b += hw * hiB;
       }
 
       /* --- faded film --- */
@@ -1043,10 +1785,9 @@ function gradeBand(src, dst, w, h, T, y0, y1, dxs, bloom) {
         const gr = a[i00]*w00 + a[i01]*w01 + a[i10]*w10 + a[i11]*w11;
         const gg = a[i00+1]*w00 + a[i01+1]*w01 + a[i10+1]*w10 + a[i11+1]*w11;
         const gb = a[i00+2]*w00 + a[i01+2]*w01 + a[i10+2]*w10 + a[i11+2]*w11;
-        const k = bloomAmt * 1.1;
-        r = 1 - (1 - r) * (1 - clamp01(gr * k));
-        g = 1 - (1 - g) * (1 - clamp01(gg * k * 0.88));
-        b = 1 - (1 - b) * (1 - clamp01(gb * k * 0.72));
+        r = 1 - (1 - r) * (1 - clamp01(gr * bloomAmt * blR));
+        g = 1 - (1 - g) * (1 - clamp01(gg * bloomAmt * blG));
+        b = 1 - (1 - b) * (1 - clamp01(gb * bloomAmt * blB));
       }
 
       /* --- sun glow, screened in from the upper left --- */
@@ -1055,9 +1796,9 @@ function gradeBand(src, dst, w, h, T, y0, y1, dxs, bloom) {
         let gg = 1 - (lx * lx + ly2) / 0.90;
         if (gg > 0) {
           const a = leakAmt * gg * gg;
-          r = 1 - (1 - r) * (1 - a * 0.30);
-          g = 1 - (1 - g) * (1 - a * 0.175);
-          b = 1 - (1 - b) * (1 - a * 0.055);
+          r = 1 - (1 - r) * (1 - a * lkR);
+          g = 1 - (1 - g) * (1 - a * lkG);
+          b = 1 - (1 - b) * (1 - a * lkB);
         }
       }
 
@@ -1116,6 +1857,8 @@ const el = {
   done:$('done'), doneImg:$('doneImg'), doneTitle:$('doneTitle'), doneClose:$('doneClose'),
   doneShare:$('doneShare'), doneDl:$('doneDl'),
   btnSaveAll:$('btnSaveAll'), btnReset:$('btnReset'), btnSample:$('btnSample'),
+  tabVibe:$('tabVibe'), vibeRow:$('vibeRow'), landH:$('landH'), landP:$('landP'),
+  pathOneI:$('pathOneI'), suite:$('suite'),
 };
 
 let items = [];           // { id, file, name, thumb }
@@ -1404,7 +2147,7 @@ function startOver() {
   slots = []; xf = []; graded.clear(); gradedKey = ''; selCell = -1; selText = false;
   lastTextBox = null;
   bgRaw = bgShown = null; bgGradeKey = '';
-  cst = Object.assign({}, CG_DEFAULTS);
+  cst = Object.assign({}, CG_DEFAULTS, { backdropId: vibe.backdrops[0] });
   mode = 'edit'; path = null;
   el.file.multiple = true;
   el.segEdit.classList.add('sel'); el.segCollage.classList.remove('sel');
@@ -1440,7 +2183,7 @@ function fmt(c, v) {
   if (c.unit === '%') return v + '%';
   return (c.min < 0 && v > 0 ? '+' : '') + v;
 }
-function bayKey() { return tab === 'looks' ? 'strength' : activeCtl; }
+function bayKey() { return tab === 'adjust' ? activeCtl : 'strength'; }
 
 function paintBay() {
   const c = ctl(bayKey()), v = settings[c.k];
@@ -1468,7 +2211,9 @@ function paintChipValues() {
 
 function renderChips() {
   el.chips.innerHTML = '';
-  if (tab === 'looks') {
+  if (tab === 'vibe') {
+    paintVibes(el.chips);
+  } else if (tab === 'looks') {
     for (const p of PRESETS) {
       const b = document.createElement('button');
       b.className = 'chip' + (p.id === presetId ? ' sel' : '');
@@ -1490,7 +2235,7 @@ function renderChips() {
             '<circle class="trk" cx="23" cy="23" r="21"/>' +
             '<circle class="val" cx="23" cy="23" r="21"/>' +
           '</svg>' +
-          '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[k] || '') + '</svg>' +
+          '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + iconFor(k) + '</svg>' +
         '</button>' +
         '<span class="dialname">' + c.short + '</span>';
       w.querySelector('.dial').addEventListener('click', () => {
@@ -1506,6 +2251,7 @@ function renderChips() {
 
 function setTab(t) {
   tab = t;
+  el.tabVibe.classList.toggle('sel', t === 'vibe');
   el.tabLooks.classList.toggle('sel', t === 'looks');
   el.tabAdjust.classList.toggle('sel', t === 'adjust');
   renderChips(); paintBay();
@@ -1520,6 +2266,7 @@ el.bayRange.addEventListener('input', () => {
 });
 ['change', 'pointerup', 'touchend'].forEach(ev =>
   el.bayRange.addEventListener(ev, () => scheduleRender(false)));
+el.tabVibe.addEventListener('click', () => setTab('vibe'));
 el.tabLooks.addEventListener('click', () => setTab('looks'));
 el.tabAdjust.addEventListener('click', () => setTab('adjust'));
 
@@ -1544,6 +2291,121 @@ function markCustom() {
 }
 function clearPending() {
   if (pendingShare) { pendingShare = null; updateCounter(); }
+}
+
+/* ---- vibes --------------------------------------------------------------
+   Switching vibe does not switch renderers. It repoints the same eighteen
+   controls: new hue tables, new words on the four controls a vibe renames,
+   new looks on the Looks row, and a new palette on the page. */
+
+/* The accent hue, so the illustration behind the page can be rotated to meet
+   it instead of staying autumn brown under a winter palette. */
+function hexHue(hex) {
+  const v = parseInt(hex.slice(1), 16);
+  const r = ((v >> 16) & 255) / 255, g = ((v >> 8) & 255) / 255, b = (v & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (d < 0.0001) return { h: 0, s: 0 };
+  let h;
+  if (mx === r)      h = ((g - b) / d) % 6;
+  else if (mx === g) h = (b - r) / d + 2;
+  else               h = (r - g) / d + 4;
+  h *= 60; if (h < 0) h += 360;
+  return { h, s: d / mx };
+}
+function hexRgb(hex) {
+  const v = parseInt(hex.slice(1), 16);
+  return ((v >> 16) & 255) + ',' + ((v >> 8) & 255) + ',' + (v & 255);
+}
+
+function applyTheme(V) {
+  const t = V.theme, r = document.documentElement.style;
+  r.setProperty('--amber', t.a);
+  r.setProperty('--amber-lt', t.al);
+  r.setProperty('--rust', t.r);
+  r.setProperty('--bg', t.bg);
+  r.setProperty('--bg-2', t.bg2);
+  r.setProperty('--panel', t.p);
+  r.setProperty('--panel-2', t.p2);
+  r.setProperty('--line', 'rgba(' + t.ln + ',.14)');
+  r.setProperty('--line-2', 'rgba(' + t.ln + ',.26)');
+  r.setProperty('--line-3', 'rgba(' + t.ln + ',.08)');
+  r.setProperty('--ink', t.ink);
+  r.setProperty('--glow-1', hexRgb(t.r));
+  r.setProperty('--glow-2', hexRgb(t.a));
+  r.setProperty('--scrim', hexRgb(t.bg));
+  // she is drawn in browns around 28 degrees; rotate her the rest of the way
+  const { h, s: sat } = hexHue(t.a);
+  r.setProperty('--pagefx', sat < 0.12
+    ? 'grayscale(1) brightness(1.1)'
+    : 'hue-rotate(' + Math.round(h - 28) + 'deg)');
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute('content', t.bg);
+}
+
+/* The two hue controls and the two the vibe gives its own name to. */
+const VIBE_WORDS = { foliage:'shift', skywash:'wash', mute:'mute', leak:'leak' };
+
+function setVibe(id, keepLook) {
+  const V = vibeById(id);
+  const changed = V.id !== vibeId;
+  vibeId = V.id; vibe = V;
+  PRESETS = V.presets.concat([{ id:'none', name:'Original', s:Object.assign({}, NEUTRAL) }]);
+  for (const k in VIBE_WORDS) {
+    const c = ctl(k), w = V.words[VIBE_WORDS[k]];
+    if (c && w) { c.label = w[0]; c.short = w[1]; c.hint = w[2]; }
+  }
+  applyTheme(V);
+  paintLanding();
+  if (!keepLook) {
+    settings = Object.assign({}, PRESETS[0].s);
+    presetId = PRESETS[0].id;
+    clearPending();
+  }
+  if (changed) {
+    // every graded copy the collage is holding was graded by the old engine
+    graded.clear(); gradedKey = ''; bgGradeKey = ''; cgDirtyGrade = true;
+    if (cst.bgKind !== 'photo') cst.backdropId = V.backdrops[0];
+  }
+  // so she does not have to find Christmas again every December
+  try { localStorage.setItem('amberglam.vibe', V.id); } catch (e) {}
+  paintVibes(el.vibeRow);
+  renderChips(); paintBay();
+  if (previewData) scheduleRender(false);
+  // not cgSchedule(true): the graded copies were just thrown away, so the
+  // collage has to grade them again before it has anything to draw
+  if (mode === 'collage') { renderCgChips(); cgSchedule(); }
+}
+
+/* Fills either picker -- the one on the landing or the one in the dock -- from
+   the same list, so there is only ever one of these to keep in step. */
+function paintVibes(host) {
+  if (!host) return;
+  host.innerHTML = '';
+  for (const cat of VIBE_CATS) {
+    const group = VIBES.filter(v => v.cat === cat);
+    if (!group.length) continue;
+    const lab = document.createElement('span');
+    lab.className = 'vibe-cat'; lab.textContent = cat;
+    host.appendChild(lab);
+    for (const V of group) {
+      const b = document.createElement('button');
+      b.className = 'vibe' + (V.id === vibeId ? ' sel' : '');
+      b.type = 'button';
+      b.title = V.sub;
+      b.innerHTML = '<span class="vibe-i" aria-hidden="true">' + V.icon + '</span>' +
+                    '<span class="vibe-n">' + V.name + '</span>';
+      b.addEventListener('click', () => setVibe(V.id));
+      host.appendChild(b);
+    }
+  }
+  const sel = host.querySelector('.vibe.sel');
+  if (sel) sel.scrollIntoView({ block:'nearest', inline:'center' });
+}
+
+function paintLanding() {
+  if (el.landH) el.landH.innerHTML = vibe.head;
+  if (el.landP) el.landP.textContent = vibe.sub;
+  if (el.pathOneI) el.pathOneI.textContent = vibe.icon;
 }
 
 /* ---- export & save ----------------------------------------------------- */
@@ -1933,6 +2795,13 @@ const BACKDROPS = [
   { id:'plum',    name:'Plum',     ink:'#f6e4ea', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#5b2f44','#2d1a27'],120); c.fillRect(0,0,W,H); } },
   { id:'sage',    name:'Sage',     ink:'#2f3a2a', paint(c,W,H){ c.fillStyle='#cdd3bd'; c.fillRect(0,0,W,H); grainOverlay(c,W,H,.12,2,53); } },
   { id:'blush',   name:'Blush',    ink:'#5a3730', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#f6dcd2','#e8bfb4'],115); c.fillRect(0,0,W,H); } },
+  { id:'ice',     name:'Ice',      ink:'#1b3346', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#eaf3f9','#c6dce9'],115); c.fillRect(0,0,W,H); } },
+  { id:'mint',    name:'Mint',     ink:'#1f3a2e', paint(c,W,H){ c.fillStyle='#d6e9dd'; c.fillRect(0,0,W,H); grainOverlay(c,W,H,.12,2,61); } },
+  { id:'candy',   name:'Candy',    ink:'#4a1c33', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#ffdcea','#ffeec6'],120); c.fillRect(0,0,W,H); } },
+  { id:'lagoon',  name:'Lagoon',   ink:'#06313a', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#a4e2e6','#49aebd'],118); c.fillRect(0,0,W,H); } },
+  { id:'slate',   name:'Slate',    ink:'#eef1f4', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#4c5660','#2a3138'],120); c.fillRect(0,0,W,H); } },
+  { id:'pine',    name:'Pine',     ink:'#eef4e6', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#1f4332','#0f2419'],120); c.fillRect(0,0,W,H); } },
+  { id:'midnight',name:'Midnight', ink:'#dfe6f2', paint(c,W,H){ c.fillStyle=lin(c,W,H,['#1c2442','#0b0e1c'],120); c.fillRect(0,0,W,H); } },
 ];
 
 const FRAMES = [
@@ -2270,7 +3139,7 @@ function drawCollage(ctx, W, H, st, getImg) {
 const CG_PREVIEW_SRC = 1100;   // longest side of a cached preview photo
 const CG_EXPORT      = 3000;   // longest side of the saved collage
 
-function cgKey() { return JSON.stringify(settings); }
+function cgKey() { return vibeId + '|' + JSON.stringify(settings); }
 
 async function gradeInto(cv, label) {
   const cx = cv.getContext('2d', { willReadFrequently: true });
@@ -2497,7 +3366,11 @@ function cgShuffle(full) {
     const L = pick(pool);
     cst.layoutId = L.id;
     cst.ratioId = (RATIOS.find(r => r.id === L.ar) || pick(RATIOS)).id;
-    if (cst.bgKind !== 'photo') cst.backdropId = pick(BACKDROPS).id;
+    // the vibe's own backdrops twice over, so a shuffle usually looks like it
+    // belongs to the vibe but can still surprise
+    if (cst.bgKind !== 'photo') {
+      cst.backdropId = pick(vibe.backdrops.map(backdropById).concat(BACKDROPS)).id;
+    }
     else { cst.bgDim = Math.round(rnd() * 45); cst.bgBlur = pick([0, 0, 6, 14]); }
     cst.frameId = L.frame || pick(FRAMES).id;
     cst.gap = Math.round(6 + rnd() * 26);
@@ -2578,6 +3451,13 @@ async function cgSave() {
   }
 }
 /* ---- chip thumbnails, drawn from the layout data ------------------------ */
+/* The live value of a theme variable, for the bits drawn on a canvas rather
+   than styled in CSS. */
+function cssVar(name, fallback) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
+
 function layoutThumb(L, px) {
   const cv = document.createElement('canvas');
   const r = ratioById(L.ar);
@@ -2590,7 +3470,8 @@ function layoutThumb(L, px) {
   c.fillStyle = 'rgba(255,255,255,.07)';
   c.fillRect(0, 0, w, h);
   const pad = 2, bw = w - pad * 2, bh = h - pad * 2, g = 1.2;
-  c.fillStyle = 'rgba(243,181,116,.92)';
+  c.fillStyle = cssVar('--amber-lt', '#f3b574');
+  c.globalAlpha = 0.92;
   for (const cell of L.cells) {
     const x = pad + cell[0] * bw + g / 2, y = pad + cell[1] * bh + g / 2;
     const cw = Math.max(1, cell[2] * bw - g), ch = Math.max(1, cell[3] * bh - g);
@@ -2943,7 +3824,8 @@ function setMode(m) {
 }
 function cgReset() {
   const keepLayout = cst.layoutId, keepRatio = cst.ratioId;
-  cst = Object.assign({}, CG_DEFAULTS, { layoutId: keepLayout, ratioId: keepRatio });
+  cst = Object.assign({}, CG_DEFAULTS, { layoutId: keepLayout, ratioId: keepRatio,
+                                         backdropId: vibe.backdrops[0] });
   cgFillSlots(false);
   selCell = -1; selText = false;
   renderCgChips();
@@ -3015,8 +3897,20 @@ window.addEventListener('resize', () => {
 
 // the landing states the real capacity rather than a number typed by hand
 el.pathManyD.textContent = 'Up to ' + MAX_COLLAGE + ' photos \u00b7 ' + LAYOUTS.length + ' designs';
+el.suite.textContent =
+  VIBES.length + ' vibes \u00b7 ' +
+  VIBES.reduce((n, v) => n + v.presets.length, 0) + ' looks \u00b7 ' +
+  (CONTROLS.length - 1) + ' adjustments \u00b7 ' +
+  LAYOUTS.length + ' collage layouts \u00b7 ' + BACKDROPS.length + ' backdrops';
+// paints the palette, the words on the controls and both pickers. A stored
+// vibe is a preference, not state: if storage is blocked or holds something
+// that is no longer a vibe, vibeById falls back to the first one.
+let startVibe = vibeId;
+try { startVibe = localStorage.getItem('amberglam.vibe') || vibeId; } catch (e) {}
+setVibe(startVibe, true);
 setMode('edit');
-window.FallShade = { get settings() { return settings; }, applyPreset, buildTables, gradeBand, makeDxs, addFiles, sampleBlob, get items() { return items; },
+window.AmberGlam = window.FallShade = { get settings() { return settings; }, applyPreset, buildTables, gradeBand, makeDxs, addFiles, sampleBlob, get items() { return items; },
+  VIBES, VIBE_CATS, setVibe, vibeTables, get vibeId() { return vibeId; }, get PRESETS() { return PRESETS; }, CONTROLS,
   LAYOUTS, BACKDROPS, FRAMES, RATIOS, CAPTION_FONTS, drawCollage, cgCellRects, layoutById, ratioById,
   get cst() { return cst; }, get slots() { return slots; }, get xf() { return xf; }, get mode() { return mode; },
   setMode, cgShuffle, cgRender, cgExport, cgFillSlots, cgReset, renderCgChips, cgSize, cgSchedule,
