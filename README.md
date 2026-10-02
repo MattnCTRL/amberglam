@@ -28,17 +28,32 @@ water from turning orange, and the saturation guard keeps greys neutral.
 Exports are processed in horizontal bands with a yield between each one, so a
 12 MP photo does not lock up the phone.
 
+## Two paths
+
+The landing asks which it is before any photo is picked, because the two want
+different things from the picker: **One photo** opens a single-select picker and
+lands in the editor; **A collage** opens a multi-select one and lands in collage
+mode. The collage cap is not a taste call -- it is `max(cells)` across the
+layouts, so the picker can never take more photos than any collage could show.
+Switching to Collage with fewer than two photos opens the picker instead of
+tiling one photo into every cell.
+
 ## Collage
 
-A second mode, reached from the Edit / Collage switch in the header once photos
-are loaded. It composes the loaded photos onto a single canvas and exports one
+Reached from the Edit / Collage switch in the header once photos are loaded. It composes the loaded photos onto a single canvas and exports one
 JPEG at 3000px on the long edge.
 
 - **41 layouts** in eight families: Simple, Grid, Feature, Mosaic, Story,
   Scrapbook, Film, Shapes. Each is declared as normalised `[x, y, w, h]` cells
   with optional rotation and a shape (`rect`, `circle`, `arch`, `pill`), so a
   new one is a single line of data rather than new drawing code.
-- **16 backdrops**, **6 frame styles** (including a polaroid card and a gilt
+- **Backgrounds**: 16 built-in colours and textures, or one of her own photos --
+  uploaded or taken from the ones already loaded -- with opacity, blur, zoom and
+  a dim/lift pass, and a toggle for whether the background takes the same autumn
+  grade as the photos. The preset is always painted underneath, so opacity has
+  something to blend against. Her background is graded small for the preview and
+  large only at export, the same split the photos use.
+- **6 frame styles** (including a polaroid card and a gilt
   hairline), **6 canvas ratios**, and sliders for spacing, corner radius and
   outer margin.
 - **Captions** in four type styles, with manual letter spacing because canvas
