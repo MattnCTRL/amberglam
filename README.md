@@ -56,8 +56,18 @@ JPEG at 3000px on the long edge.
 - **6 frame styles** (including a polaroid card and a gilt
   hairline), **6 canvas ratios**, and sliders for spacing, corner radius and
   outer margin.
-- **Captions** in four type styles, with manual letter spacing because canvas
-  `letterSpacing` is not universal yet.
+- **Text** is a floating object, not a fixed caption: drag it anywhere on the
+  collage, set its size, turn it to any angle, and pick its colour, in four type
+  styles. It is drawn last with no clip active, so it always sits above the
+  photos, their frames and the backdrop. Hit testing transforms the pointer into
+  the text's own rotated space, so a sideways label is grabbed where it looks,
+  not where an unrotated box would be. Letter spacing is applied by hand because
+  canvas `letterSpacing` is not universal yet.
+
+  Its position, size, rotation and colour live as flat keys on the collage state
+  rather than a nested object, because that state is cloned with
+  `Object.assign` and a nested object would be shared between a reset and the
+  live state.
 - **Per cell**: drag to pan, a zoom slider, and arrows to change which photo
   sits in that slot.
 - **Surprise me** reshuffles layout, backdrop, frame, ratio, spacing and photo

@@ -413,6 +413,8 @@
     body.editing .seg-b { padding:6px 10px; font-size:12px; }
     body.editing .round-btn { width:34px; height:34px; }
     body.editing .ghost-btn { padding:8px 10px; font-size:12px; }
+    /* five collage tabs have to fit a phone without the last one clipping */
+    .cg-tabs .tab { padding:8px 11px; font-size:12.5px; }
   }
 
   /* ---- collage ---------------------------------------------------------- */
@@ -1399,7 +1401,8 @@ function startOver() {
   el.empty.classList.remove('hidden');
   el.hdrActions.classList.add('hidden');
   document.body.classList.remove('editing');
-  slots = []; xf = []; graded.clear(); gradedKey = ''; selCell = -1;
+  slots = []; xf = []; graded.clear(); gradedKey = ''; selCell = -1; selText = false;
+  lastTextBox = null;
   bgRaw = bgShown = null; bgGradeKey = '';
   cst = Object.assign({}, CG_DEFAULTS);
   mode = 'edit'; path = null;
@@ -1978,7 +1981,8 @@ function bestLayoutFor(n) {
 const CG_DEFAULTS = { layoutId:'quad', ratioId:'4:5', backdropId:'cream', frameId:'none',
                       gap:14, radius:10, outer:26, caption:'', captionStyle:'serif', seed:1,
                       bgKind:'preset', bgOpacity:100, bgBlur:0, bgDim:0, bgZoom:100,
-                      bgOx:0, bgOy:0, bgGraded:true };
+                      bgOx:0, bgOy:0, bgGraded:true,
+                      capX:0.5, capY:0.9, capSize:4.6, capRot:0, capColor:'auto' };
 let cst = Object.assign({}, CG_DEFAULTS);
 let slots = [];           // slots[i] = index into items[], or null
 let xf = [];              // per slot { z, ox, oy }  zoom and pan, pan in -1..1
@@ -2125,35 +2129,76 @@ const CAPTION_FONTS = {
   script: { name:'Script', css:'"Snell Roundhand", "Apple Chancery", "Segoe Script", cursive', weight:'400', tracking:0 },
   mono:   { name:'Type',   css:'"SF Mono", ui-monospace, Menlo, monospace',            weight:'500', tracking:0.1 },
 };
-function drawCaption(ctx, W, H, st, S, ink, shadow) {
+const TEXT_COLORS = [
+  { id:'auto',  name:'Auto',  css:null },
+  { id:'white', name:'White', css:'#ffffff' },
+  { id:'ink',   name:'Black', css:'#1a1512' },
+  { id:'cream', name:'Cream', css:'#f6ece0' },
+  { id:'amber', name:'Amber', css:'#e8954a' },
+  { id:'rust',  name:'Rust',  css:'#a8441f' },
+];
+function textColor(st, ink) {
+  const c = TEXT_COLORS.find(c => c.id === st.capColor);
+  return (c && c.css) || ink;
+}
+function isLightColor(css) {
+  const m = /^#([0-9a-f]{6})$/i.exec(css || '');
+  if (!m) return true;
+  const n = parseInt(m[1], 16);
+  return (((n >> 16 & 255) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114) / 255) > 0.55;
+}
+
+/* One measurement used by both the drawing and the hit testing, so what she
+   can grab is exactly what she can see. Letter spacing is applied by hand
+   because canvas letterSpacing is not universal yet. */
+function textMetrics(ctx, st, W, H) {
   const txt = (st.caption || '').trim();
-  if (!txt) return 0;
+  if (!txt) return null;
   const f = CAPTION_FONTS[st.captionStyle] || CAPTION_FONTS.serif;
-  const size = Math.max(11, Math.min(W, H) * 0.045);
+  const px = Math.max(8, (st.capSize / 100) * Math.min(W, H));
   const up = st.captionStyle === 'sans' || st.captionStyle === 'mono';
-  const s = up ? txt.toUpperCase() : txt;
+  const str = up ? txt.toUpperCase() : txt;
+  const chars = [...str];
   ctx.save();
-  ctx.font = f.weight + ' ' + size + 'px ' + f.css;
-  ctx.fillStyle = ink;
-  if (shadow) { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = size * 0.35; ctx.shadowOffsetY = size * 0.04; }
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'alphabetic';
-  if (f.tracking) {
-    // canvas letterSpacing is not everywhere yet, so space it by hand
-    const chars = [...s];
-    const tr = size * f.tracking;
-    const widths = chars.map(c => ctx.measureText(c).width);
-    const total = widths.reduce((a, b) => a + b, 0) + tr * (chars.length - 1);
-    let x = W / 2 - total / 2;
-    for (let i = 0; i < chars.length; i++) {
-      ctx.fillText(chars[i], x + widths[i] / 2, H - st.outer * S * 0.42);
-      x += widths[i] + tr;
-    }
-  } else {
-    ctx.fillText(s, W / 2, H - st.outer * S * 0.42);
-  }
+  ctx.font = f.weight + ' ' + px + 'px ' + f.css;
+  const widths = chars.map(c => ctx.measureText(c).width);
   ctx.restore();
-  return size;
+  const tr = px * (f.tracking || 0);
+  const w = widths.reduce((a, b) => a + b, 0) + tr * (chars.length - 1);
+  return { f, px, chars, widths, tr, w, h: px * 1.18,
+           cx: (st.capX == null ? 0.5 : st.capX) * W,
+           cy: (st.capY == null ? 0.9 : st.capY) * H,
+           rot: (st.capRot || 0) * Math.PI / 180 };
+}
+
+function drawCaption(ctx, W, H, st, S, ink) {
+  const m = textMetrics(ctx, st, W, H);
+  if (!m) return null;
+  const col = textColor(st, ink);
+  ctx.save();
+  ctx.translate(m.cx, m.cy);
+  ctx.rotate(m.rot);
+  ctx.font = m.f.weight + ' ' + m.px + 'px ' + m.f.css;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  // it can sit over anything now, so it carries its own contrast
+  ctx.shadowColor = isLightColor(col) ? 'rgba(0,0,0,.5)' : 'rgba(255,255,255,.45)';
+  ctx.shadowBlur = m.px * 0.3;
+  ctx.fillStyle = col;
+  let x = -m.w / 2;
+  for (let i = 0; i < m.chars.length; i++) { ctx.fillText(m.chars[i], x, 0); x += m.widths[i] + m.tr; }
+  ctx.restore();
+  return m;
+}
+
+/* Pointer in text-local space, so a rotated label is still grabbable. */
+function textHitAt(x, y, W, H, st) {
+  const m = textMetrics(el.cgView.getContext('2d'), st, W, H);
+  if (!m) return false;
+  const dx = x - m.cx, dy = y - m.cy;
+  const c = Math.cos(-m.rot), sn = Math.sin(-m.rot);
+  const lx = dx * c - dy * sn, ly = dx * sn + dy * c;
+  return Math.abs(lx) <= Math.max(m.w / 2, 16) && Math.abs(ly) <= Math.max(m.h / 2, 16);
 }
 
 /* ---- the whole thing ---------------------------------------------------- */
@@ -2196,9 +2241,8 @@ function drawCollage(ctx, W, H, st, getImg) {
   if (L.film) drawFilm(ctx, W, H, L.film === 'h' ? 'h' : 'v');
   else paintBackdrop(ctx, W, H, st, S);
 
-  const capH = (st.caption || '').trim() ? Math.max(11, Math.min(W, H) * 0.045) * 1.9 : 0;
   const m = st.outer * S;
-  const bx = m, by = m, bw = Math.max(1, W - m * 2), bh = Math.max(1, H - m * 2 - capH);
+  const bx = m, by = m, bw = Math.max(1, W - m * 2), bh = Math.max(1, H - m * 2);
 
   // loose layouts already separate themselves by rotation, so they take less gap
   const gap = st.gap * S * (L.loose ? 0.35 : 1);
@@ -2211,9 +2255,11 @@ function drawCollage(ctx, W, H, st, getImg) {
     const h = Math.max(1, c[3] * bh - gap);
     drawCell(ctx, [x, y, w, h], c, getImg(i), xf[i], st, S);
   }
+  // Last, and over everything: no clip is active here, so the text sits above
+  // the photos, their frames and the backdrop alike.
   const overPhoto = !L.film && st.bgKind === 'photo' && !!bgShown;
-  drawCaption(ctx, W, H, st, S,
-              L.film ? 'rgba(245,235,220,.9)' : (overPhoto ? '#fff' : bd.ink), overPhoto);
+  lastTextBox = drawCaption(ctx, W, H, st, S,
+                            L.film ? 'rgba(245,235,220,.92)' : (overPhoto ? '#fff' : bd.ink));
   ctx.restore();
 }
 /* ---- grading, cached ----------------------------------------------------
@@ -2313,9 +2359,8 @@ async function ensureGraded() {
 function cgCellRects(W, H, st) {
   const L = layoutById(st.layoutId);
   const S = Math.min(W, H) / 1000;
-  const capH = (st.caption || '').trim() ? Math.max(11, Math.min(W, H) * 0.045) * 1.9 : 0;
   const m = st.outer * S;
-  const bw = Math.max(1, W - m * 2), bh = Math.max(1, H - m * 2 - capH);
+  const bw = Math.max(1, W - m * 2), bh = Math.max(1, H - m * 2);
   const gap = st.gap * S * (L.loose ? 0.35 : 1);
   return L.cells.map(c => [
     m + c[0] * bw + gap / 2, m + c[1] * bh + gap / 2,
@@ -2325,6 +2370,8 @@ function cgCellRects(W, H, st) {
 
 /* ---- preview ------------------------------------------------------------ */
 let cgCv = null, cgCtx = null, cgW = 0, cgH = 0;
+let lastTextBox = null;   // metrics from the last draw, for the selection outline
+let selText = false;      // the text is the thing being edited, not a cell
 let cgPending = false, cgQueued = false, cgDirtyGrade = true;
 
 function cgSize() {
@@ -2380,6 +2427,20 @@ async function cgRunRender(skipGrade) {
   } finally { cgPending = false; }
 }
 function drawSelection(ctx, W, H) {
+  if (selText) {
+    const m = lastTextBox;
+    if (!m) return;
+    ctx.save();
+    ctx.translate(m.cx, m.cy);
+    ctx.rotate(m.rot);
+    ctx.strokeStyle = 'rgba(232,149,74,.95)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    const pw = Math.max(m.w, 24) / 2 + 7, ph = Math.max(m.h, 22) / 2 + 4;
+    ctx.strokeRect(-pw, -ph, pw * 2, ph * 2);
+    ctx.restore();
+    return;
+  }
   if (selCell < 0 || selCell >= cgCount()) return;
   const r = cgCellRects(W, H, cst)[selCell];
   ctx.save();
@@ -2719,20 +2780,70 @@ function renderCgChips() {
     const d = document.createElement('div');
     d.className = 'cg-text';
     const i = document.createElement('input');
-    i.type = 'text'; i.placeholder = 'Add a caption…'; i.maxLength = 60;
+    i.type = 'text'; i.placeholder = 'Add some words…'; i.maxLength = 60;
     i.value = cst.caption; i.className = 'cg-input';
-    i.setAttribute('aria-label', 'Caption');
-    i.addEventListener('input', () => { cst.caption = i.value; cgSchedule(true); });
+    i.setAttribute('aria-label', 'Text');
+    i.addEventListener('input', () => {
+      const had = !!(cst.caption || '').trim();
+      cst.caption = i.value;
+      // the moment there is something to place, make it the selected thing
+      if (!had && i.value.trim()) { selText = true; selCell = -1; paintCellBar(); }
+      cgSchedule(true);
+    });
     d.appendChild(i);
     p.appendChild(d);
-    const row = document.createElement('div');
-    row.className = 'cg-row cg-wrap';
+
+    const hasText = !!(cst.caption || '').trim();
+    if (hasText) {
+      const hint = document.createElement('div');
+      hint.className = 'cg-hint';
+      hint.textContent = 'Drag it on the collage to move it. It always sits on top.';
+      p.appendChild(hint);
+    }
+
+    const row = rowEl(true);
     for (const k of Object.keys(CAPTION_FONTS)) {
       row.appendChild(chipEl(CAPTION_FONTS[k].name, k === cst.captionStyle, () => {
         cst.captionStyle = k; renderCgChips(); cgSchedule(true);
       }));
     }
     p.appendChild(row);
+
+    if (hasText) {
+      p.appendChild(sliderRow('Size', Math.round(cst.capSize * 10), 15, 180, '',
+        v => { cst.capSize = v / 10; cgSchedule(true); }));
+      p.appendChild(sliderRow('Turn', cst.capRot, -180, 180, '°',
+        v => { cst.capRot = v; cgSchedule(true); }));
+
+      p.appendChild(groupEl('Angle'));
+      const angles = rowEl(true);
+      for (const a of [0, -90, 90, 180, -45, 45]) {
+        angles.appendChild(chipEl(a + '°', cst.capRot === a, () => {
+          cst.capRot = a; renderCgChips(); cgSchedule(true);
+        }));
+      }
+      p.appendChild(angles);
+
+      p.appendChild(groupEl('Colour'));
+      const cols = rowEl(true);
+      for (const c of TEXT_COLORS) {
+        cols.appendChild(chipEl(c.name, c.id === cst.capColor, () => {
+          cst.capColor = c.id; renderCgChips(); cgSchedule(true);
+        }));
+      }
+      p.appendChild(cols);
+
+      const resets = rowEl(true);
+      resets.appendChild(chipEl('Centre it', false, () => {
+        cst.capX = 0.5; cst.capY = 0.9; cst.capRot = 0; cst.capSize = 4.6;
+        renderCgChips(); cgSchedule(true);
+      }));
+      resets.appendChild(chipEl('Remove', false, () => {
+        cst.caption = ''; selText = false;
+        renderCgChips(); cgSchedule(true);
+      }));
+      p.appendChild(resets);
+    }
   }
   for (const t of ['layout', 'backdrop', 'frame', 'size', 'text']) {
     const b = el['cgTab_' + t];
@@ -2743,7 +2854,7 @@ function renderCgChips() {
 
 /* ---- the selected cell -------------------------------------------------- */
 function paintCellBar() {
-  const on = selCell >= 0 && selCell < cgCount();
+  const on = !selText && selCell >= 0 && selCell < cgCount();
   el.cgCell.classList.toggle('hidden', !on);
   if (!on) return;
   const t = xf[selCell] || { z: 1 };
@@ -2774,17 +2885,35 @@ function bindCanvas() {
   const v = el.cgView;
   v.addEventListener('pointerdown', e => {
     const b = v.getBoundingClientRect();
-    const i = cellAt(e.clientX - b.left, e.clientY - b.top);
+    const px = e.clientX - b.left, py = e.clientY - b.top;
+    // The text sits on top of everything, so it gets first refusal on a grab.
+    if (textHitAt(px, py, cgW, cgH, cst)) {
+      selText = true; selCell = -1;
+      dragging = 'text'; dragX = e.clientX; dragY = e.clientY;
+      dragT = { x: cst.capX, y: cst.capY };
+      v.setPointerCapture(e.pointerId);
+      paintCellBar(); renderCgChips(); cgSchedule(true);
+      return;
+    }
+    selText = false;
+    const i = cellAt(px, py);
     if (i < 0) { selCell = -1; paintCellBar(); cgSchedule(true); return; }
     selCell = i;
     paintCellBar();
-    dragging = true; dragX = e.clientX; dragY = e.clientY;
+    dragging = 'cell'; dragX = e.clientX; dragY = e.clientY;
     dragT = Object.assign({ z: 1, ox: 0, oy: 0 }, xf[i]);
     v.setPointerCapture(e.pointerId);
     cgSchedule(true);
   });
   v.addEventListener('pointermove', e => {
-    if (!dragging || selCell < 0) return;
+    if (dragging === 'text') {
+      // a little overhang is allowed, so it can bleed off the edge on purpose
+      cst.capX = Math.max(-0.1, Math.min(1.1, dragT.x + (e.clientX - dragX) / Math.max(1, cgW)));
+      cst.capY = Math.max(-0.1, Math.min(1.1, dragT.y + (e.clientY - dragY) / Math.max(1, cgH)));
+      cgSchedule(true);
+      return;
+    }
+    if (dragging !== 'cell' || selCell < 0) return;
     const r = cgCellRects(cgW, cgH, cst)[selCell];
     const t = xf[selCell];
     // A full sweep of the cell moves the crop end to end.
@@ -2816,7 +2945,7 @@ function cgReset() {
   const keepLayout = cst.layoutId, keepRatio = cst.ratioId;
   cst = Object.assign({}, CG_DEFAULTS, { layoutId: keepLayout, ratioId: keepRatio });
   cgFillSlots(false);
-  selCell = -1;
+  selCell = -1; selText = false;
   renderCgChips();
   cgSchedule(true);
 }
